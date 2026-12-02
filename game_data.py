@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
-from cafe import Drink, CafeStatus
+from drinks_class import Drinks
+from cafe_status import CafeStatus
 
 # Core settings
 # we can change these if we want
