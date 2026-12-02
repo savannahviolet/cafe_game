@@ -22,9 +22,7 @@ class Drink:
 
     @price.setter
     def price(self, value):
-        # if type(value) != float and type(value) != int: # Error handling with the type. Copied from my previous assignment.
-        #     raise TypeError("value must be either an integer or a float.")
-        if isinstance(value, bool) or not isinstance(value, (int, float)):
+        if isinstance(value, bool) or not isinstance(value, (int, float)): # Error handling with the type. Copied from my previous assignment.
             raise TypeError("Value must be either an integer or a float.")
         elif value > 0:
             self._price = round(float(value), 2)
