@@ -1,3 +1,28 @@
 # stuff needed
 # pandas?
 # sorting days by profit and would return scores, so key functions most likely.
+
+import pandas as pd
+# adding all menu info from the game data
+# does it matter to change the name? i'll do it to be safe
+_MENU_DATA = {
+    "Latte": (1.20, (3.50, 5.00), "hot", 0.35),
+    "Espresso": (0.80, (2.00, 3.50), "hot", 0.25),
+    "Ice Coffee": (1.00, (3.00, 4.50), "cold", 0.25),
+    "Smoothie" : (1.80, (4.50, 6.50), "cold", 0.15)
+}
+
+STARTING_MONEY = 300.0
+TARTGET_MONEY = 1000.0
+TOTAL_DAYS = 5 
+STARTING_REPUTATAION = 2.5
+STARTING_EMPOYEES = 1
+
+# Demand operations
+# things I belive are important when judging appeal of products for algorithm.py
+# as well as other things like custumers per employee. *WE CAN CHANGE THESE IF WE NEED
+
+BASE_PASSERBY = 150 # base amount of passerbys on a single day
+BUY_RATE = 0.6 # 60% of passerbys want a drink at all. increasing reputation can increase BUY_RATE
+CUSTOMERS_PER_EMPLOYEE = 60 # how many customers can one employee serve per day
+EMPLOYEE_COST = 60 # how much to get aditional employees (or we can make it cost per day)
