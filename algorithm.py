@@ -26,3 +26,12 @@ BASE_PASSERBY = 150 # base amount of passerbys on a single day
 BUY_RATE = 0.6 # 60% of passerbys want a drink at all. increasing reputation can increase BUY_RATE
 CUSTOMERS_PER_EMPLOYEE = 60 # how many customers can one employee serve per day
 EMPLOYEE_COST = 60 # how much to get aditional employees (or we can make it cost per day)
+
+# did we write down all the events? if so i can just come up with some 
+# numbers as day. use dict each piece of info i think needs to be another dictionary
+# name, traffic, amount/proportion of each item sold
+EVENTS = {1: {"NAME": "Normal Day", "TRAFFIC": 0.6, "HOT": 1.0, "COLD": 1.0}, 
+          2: {"NAME": "Cold Day", "TRAFFIC": 1.0, "HOT": 1.5, "COLD": 0.5}, #more hot drinks = good
+          3: {"NAME": "Normal Day", "TRAFFIC": 0.6, "HOT": 1.0, "COLD": 1.0}, #more employees for more customers = good
+          4: {"NAME": "Hot Day", "TRAFFIC": 1.0, "HOT": 0.5, "COLD": 1.5},  # more hot drinks = good
+          5: {"NAME": "Exam Day", "TRAFFIC": 1.5, "HOT": 1.0, "COLD": 1.0}} #more employees for more customers = good
