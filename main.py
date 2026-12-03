@@ -1,11 +1,6 @@
+def main():
+    print("Welcome to Cafe Game!")
 
-
-
-
-
-
-
-
-
-# error handling 
-# conditionals (everyone would use, but if/else)
+if __name__ == "__main__":
+    main()
+    

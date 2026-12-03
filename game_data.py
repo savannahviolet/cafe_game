@@ -1,14 +1,83 @@
 
+from abc import ABC, abstractmethod
+from drinks_class import Drinks
+from cafe_status import CafeStatus
+
+# Core settings
+# we can change these if we want
+STARTING_MONEY = 300.0
+TARTGET_MONEY = 1000.0
+TOTAL_DAYS = 5 
+STARTING_REPUTATAION = 2.5
+STARTING_EMPOYEES = 1
+
+# Demand operations
+# things I belive are important when judging appeal of products for algorithm.py
+# as well as other things like custumers per employee. *WE CAN CHANGE THESE IF WE NEED
+
+BASE_PASSERBY = 150 # base amount of passerbys on a single day
+BUY_RATE = 0.6 # 60% of passerbys want a drink at all. increasing reputation can increase BUY_RATE
+CUSTOMERS_PER_EMPLOYEE = 60 # how many customers can one employee serve per day
+EMPLOYEE_COST = 60 # how much to get aditional employees (or we can make it cost per day)
+
+# Build Menu
+# name: (cost, ideal price range, temp, *appeal share)
+_MENU = {
+    "Latte": (1.20, (3.50, 5.00), "hot", 0.35),
+    "Espresso": (0.80, (2.00, 3.50), "hot", 0.25),
+    "Ice Coffee": (1.00, (3.00, 4.50), "cold", 0.25),
+    "Smoothie" : (1.80, (4.50, 6.50), "cold", 0.15)
+}
+
+def build_menu():
+
+    drinks = []
+    for name, (cost, price_range, temp, appeal) in _MENU.items():
+        price = round(sum(price_range) / 2, 2) # assuming we are doing a cost of drink to buy and price that you sell to customers
+        drinks.append(Drink(name, price, temp, cost, price_range, appeal)) #  type: ignore this gives error because some of these things are not in the Drink Class 
+        
+    return drinks
+
+# appeal is fraction of interested customers that want a particular drink. appeal shares must have a sum of 1.0 
+# im thinking that we have some formula that defines appeal
+
+# daily events
+class DailyModifiers:
+
+    def __init__(self, traffic=1.0, hot=1.0, cold=1.0, stock=1.0, reputation=0.0) -> None:
+        self.traffic = traffic
+        self.hot = hot
+        self.cold = cold
+        self.stock = stock
+        self.reputation = reputation
+
+    def __repr__(self) -> str:
+        return (f"DailyModifiers(trafic={self.traffic}, hot={self.hot}, cold={self.cold}, stock={self.stock}, reputation={self.reputation})")
+    
+    def __eq__(self, other) -> bool:
+        if not isinstance(other, DailyModifiers):
+            return NotImplemented
+        return (self.traffic == other.traffic and self.hot == other.hot and
+                self.cold == other.cold and self.stock == other.stock and
+                self.reputation == other.reputation 
+                )
+
+
+class DailyEvent(ABC):
+    def __init__(self, name, description:str) -> None: 
+        self.name = name
+        self.description = description
+
+    @abstractmethod
+    def apply_modifiers(self, mods: DailyModifiers):
+        """ Change the days modifiers"""
+
+    def __str__(self):
+        return f"---- Daily Event : {self.name} ----\n{self.description}"
 
 
 
+    
+daily_events = [
 
-
-
-
-
-# what i think people need
-# init_game()
-# daily events based on day
-# daily intros/strings
-# ke\yword arguments???
+]
