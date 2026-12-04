@@ -35,3 +35,22 @@ EVENTS = {1: {"NAME": "Normal Day", "TRAFFIC": 0.6, "HOT": 1.0, "COLD": 1.0},
           3: {"NAME": "Normal Day", "TRAFFIC": 0.6, "HOT": 1.0, "COLD": 1.0}, #more employees for more customers = good
           4: {"NAME": "Hot Day", "TRAFFIC": 1.0, "HOT": 0.5, "COLD": 1.5},  # more hot drinks = good
           5: {"NAME": "Exam Day", "TRAFFIC": 1.5, "HOT": 1.0, "COLD": 1.0}} #more employees for more customers = good
+
+def calculate_customers(reputation, event):
+    """Calculates the estimated number of customers based on reputation and daily events."""
+
+    base_rate = BASE_PASSERBY * BUY_RATE
+    base_rate = base_rate * event["TRAFFIC"]
+    if reputation < 2.0:
+        estimated_customers = base_rate - 20
+    elif reputation < 3.0 and reputation >= 2.0:
+        estimated_customers = base_rate - 10
+
+    elif reputation < 4.0 and reputation >= 3.0:
+        estimated_customers = base_rate + 10
+
+    elif reputation <= 5.0 and reputation >= 4.0:
+        estimated_customers = base_rate + 20
+    else:
+        raise ValueError
+    return estimated_customers
