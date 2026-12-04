@@ -86,4 +86,37 @@ def calculate_demand(drink, event, estimated_customers):
     else:
         demand = demand * 1.0
 
-                
+def calculate_reputation(drinks, demand, sold, reputation):
+    change_in_rep = 0
+    for drink in drinks:
+        cost, price_range, temperature, appeal = _MENU[drink.name]
+        low_price, high_price = price_range
+        if drink.price < low_price:
+            change_in_rep += 0.2
+        elif drink.price > high_price:
+            change_in_rep -= 0.4
+        else:
+            change_in_rep += 0.4
+    # must keep reputation between 0 and 5
+    if reputation < 0:
+        raise ValueError
+    elif reputation > 5:
+        reputation = 5
+    
+    
+    
+def game_win(reputation, earnings, other_reputation, other_earnings):
+    if reputation > other_reputation and earnings > other_earnings:
+        pass
+    
+
+def game_over(reputation, earnings, other_reputation, other_earnings):
+    if reputation == 0:
+        return "The game has been lost, and your reputation is zero. Would you like to try again?"
+    # potential input and then re-loop
+    elif reputation < other_reputation and earnings < other_earnings:
+        pass
+    else:
+        return game_win(reputation, earnings)
+        # or maybe other way arounf??
+    
