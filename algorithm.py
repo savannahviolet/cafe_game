@@ -3,6 +3,8 @@
 # sorting days by profit and would return scores, so key functions most likely.
 
 import pandas as pd
+from drinks_class import Drink
+from cafe_status import CafeStatus
 # adding all menu info from the game data
 # does it matter to change the name? i'll do it to be safe
 _MENU = {
@@ -15,8 +17,27 @@ _MENU = {
 STARTING_MONEY = 300.0
 TARTGET_MONEY = 1000.0
 TOTAL_DAYS = 5 
-STARTING_REPUTATAION = 2.5
-STARTING_EMPOYEES = 1
+STARTING_REPUTATION = 2.5
+STARTING_EMPLOYEES = 1
+
+# i'm not sure if i need to do this or someone else does, but user's cafe needs to be created
+# and maybe build menu?
+# we need the starting recommended amount for the user
+# how do we have the user choose the proce?
+def build_menu():
+    drinks = []
+    for item in _MENU:
+        cost, price_range, temperature, appeal = _MENU[item]
+        low_price, high_price = price_range 
+        original_price = (low_price + high_price) / 2
+        drink_indv = Drink(item, original_price, temperature, 0, 0, 0)
+        drinks.append(drink_indv)
+        
+def create_cafe():
+    drink_list = build_menu()
+    
+    cafe = CafeStatus(STARTING_MONEY, drink_list, STARTING_EMPLOYEES, STARTING_REPUTATION)
+
 
 # Demand operations
 # things I belive are important when judging appeal of products for algorithm.py
@@ -40,6 +61,7 @@ def calculate_customers(reputation, event):
     """Calculates the estimated number of customers based on reputation and daily events."""
 
     base_rate = BASE_PASSERBY * BUY_RATE
+    # i think i need to delete the dict. is it x.x.x?? to get the part of another thing
     base_rate = base_rate * event["TRAFFIC"]
     if reputation >= 0 and reputation < 1:
         estimated_customers = base_rate - 20
@@ -74,9 +96,9 @@ def calculate_demand(drink, event, estimated_customers):
     # normal day, hot, cold, exam day
     # bcs its in a loop and event is chosen, each val changes. no different things for each day i think
     if temperature == "hot":
-        demand = demand * event["hot"]
+        demand = demand * event["HOT"]
     else:
-        demand = demand * event["cold"]
+        demand = demand * event["COLD"]
     # i need to adjist demand based on the selling price
     low_price, high_price = price_range
     if drink.price < round(low_price): # does this let you round the number value
@@ -85,6 +107,9 @@ def calculate_demand(drink, event, estimated_customers):
         demand = demand * 0.75
     else:
         demand = demand * 1.0
+    return demand
+
+
 
 def calculate_reputation(drinks, demand, sold, reputation):
     change_in_rep = 0
@@ -101,10 +126,12 @@ def calculate_reputation(drinks, demand, sold, reputation):
     if reputation < 0:
         raise ValueError
     elif reputation > 5:
-        reputation = 5
+        reputation = 5      
     
     
     
+    
+
 def game_win(reputation, earnings, other_reputation, other_earnings):
     if reputation > other_reputation and earnings > other_earnings:
         pass
