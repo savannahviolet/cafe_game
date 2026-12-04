@@ -5,7 +5,7 @@
 import pandas as pd
 # adding all menu info from the game data
 # does it matter to change the name? i'll do it to be safe
-_MENU_DATA = {
+_MENU = {
     "Latte": (1.20, (3.50, 5.00), "hot", 0.35),
     "Espresso": (0.80, (2.00, 3.50), "hot", 0.25),
     "Ice Coffee": (1.00, (3.00, 4.50), "cold", 0.25),
@@ -41,16 +41,49 @@ def calculate_customers(reputation, event):
 
     base_rate = BASE_PASSERBY * BUY_RATE
     base_rate = base_rate * event["TRAFFIC"]
-    if reputation < 2.0:
+    if reputation >= 0 and reputation < 1:
         estimated_customers = base_rate - 20
-    elif reputation < 3.0 and reputation >= 2.0:
+    elif reputation < 2.0 and reputation >= 1.0:
         estimated_customers = base_rate - 10
-
+    elif reputation >= 2.0 and reputation < 3.0:
+        estimated_customers = base_rate
     elif reputation < 4.0 and reputation >= 3.0:
         estimated_customers = base_rate + 10
-
     elif reputation <= 5.0 and reputation >= 4.0:
         estimated_customers = base_rate + 20
     else:
         raise ValueError
     return estimated_customers
+
+# workflow
+# calculate demand based on event 
+# calculate reputation based on demand reach
+# create a function to simulate the work day, ahve player choose parts and return their score
+# create a 2-bar histogram each day to compare the current cafe with opposing cafe
+# record the daily results
+# function to run all of these on a loop, so 5 rounds?
+# determine the winner
+# calculate the other cafe's earnings and rep based on player's cafe
+# do i need to capitalize each event?? like the word?
+# plan on making for event in EVENTS loop at end, so this is run as a loop through each day
+def calculate_demand(drink, event, estimated_customers):
+    """Calculate how many customers want a specific type of drink."""
+    cost, price_range, temperature, appeal = _MENU[drink.name]
+    # undo tuples with commas
+    demand = estimated_customers * appeal
+    # normal day, hot, cold, exam day
+    # bcs its in a loop and event is chosen, each val changes. no different things for each day i think
+    if temperature == "hot":
+        demand = demand * event["hot"]
+    else:
+        demand = demand * event["cold"]
+    # i need to adjist demand based on the selling price
+    low_price, high_price = price_range
+    if drink.price < round(low_price): # does this let you round the number value
+        demand = demand * 1.1
+    elif drink.price > round(high_price):
+        demand = demand * 0.75
+    else:
+        demand = demand * 1.0
+
+                
