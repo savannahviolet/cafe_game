@@ -113,7 +113,7 @@ def calculate_demand(drink, event, estimated_customers):
 
 def calculate_reputation(drinks, demand, sold, reputation):
     change_in_rep = 0
-    for drink in cafe.inventory:
+    for drink in drinks:
         cost, price_range, temperature, appeal = _MENU[drink.name]
         low_price, high_price = price_range
         if drink.price < low_price:
