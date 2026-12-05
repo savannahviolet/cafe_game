@@ -111,7 +111,7 @@ def calculate_demand(drink, event, estimated_customers):
 
 
 
-def calculate_reputation(drinks, demand, sold, reputation):
+def calculate_reputation(drinks, cafe, reputation):
     change_in_rep = 0
     for drink in drinks:
         cost, price_range, temperature, appeal = _MENU[drink.name]
@@ -127,9 +127,35 @@ def calculate_reputation(drinks, demand, sold, reputation):
         raise ValueError
     elif reputation > 5:
         reputation = 5      
+    new_reputation = cafe.reputation + change_in_rep
     
-    
-    
+
+# now use all of this to simulate a day
+def simulate_round(cafe, other_reputation, event, stock_orders, prices, employees):
+    for name in cafe.inventory:
+        drink = cafe.inventory[name]
+    # how do i calculate drink price??
+        drink.price = prices[name]
+        chosen_costs = 0
+        for name in cafe.inventory:
+            cost, price_range, temperature, appeal = _MENU[name]
+            drink_amount = stock_orders[name]
+            # calculate the amount a user is purchasing
+        chosen_costs = chosen_costs + (cost * drink_amount)
+        employee_cost = employees * EMPLOYEE_COST
+        # add the puchased stock to inventory, amount is current stock plus purchased
+        for item in cafe.inventory:
+            drink = cafe.inventory[item]
+            drink.stock = drink.stock + stock_orders[item]
+            
+        # use calculate customers function 
+        customers = calculate_customers(cafe.reputation, other_reputation, event)
+        drink_demand = {}
+        for item in cafe.inventory:
+            drink = cafe.inventory[item]
+            
+            drink_demand = calculate_demand(drink, event, estimated_customers=customers)
+        
     
 
 def game_win(reputation, earnings, other_reputation, other_earnings):
@@ -146,4 +172,5 @@ def game_over(reputation, earnings, other_reputation, other_earnings):
     else:
         return game_win(reputation, earnings)
         # or maybe other way arounf??
+
     
