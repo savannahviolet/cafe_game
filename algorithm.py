@@ -172,4 +172,5 @@ def game_over(reputation, earnings, other_reputation, other_earnings):
     else:
         return game_win(reputation, earnings)
         # or maybe other way arounf??
+
     
