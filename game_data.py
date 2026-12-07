@@ -32,9 +32,9 @@ _MENU = {
 def build_menu():
 
     drinks = []
-    for name, (cost, price_range, temp, appeal) in _MENU.items():
+    for name, (item_cost, price_range, temperature, appeal) in _MENU.items():
         price = round(sum(price_range) / 2, 2) # assuming we are doing a cost of drink to buy and price that you sell to customers
-        drinks.append(Drink(name, price, temp, cost, price_range, appeal)) #  type: ignore this gives error because some of these things are not in the Drink Class 
+        drinks.append(Drink(name, price, temperature, item_cost, price_range, appeal)) #  type: ignore this gives error because some of these things are not in the Drink Class 
         
     return drinks
 
