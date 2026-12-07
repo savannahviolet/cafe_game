@@ -6,7 +6,7 @@ class Drink:
         self._stock = stock
         self.times_sold = times_sold
         self.quantity = quantity
-        self.item_cost = item_cost
+        self.item_cost = item_cost # cost of item to purchases
         self.price_range = price_range
         self.appeal = appeal
         
