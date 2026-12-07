@@ -315,18 +315,25 @@ def game_win(reputation, earnings, other_reputation, other_earnings):
         pass
     
 
-def game_over(reputation, earnings, other_reputation, other_earnings):
-    if reputation == 0:
+def game_over(reputation, earnings, other_reputation, other_earnings, cafe):
+    if reputation == 0 or cafe.money <= 0:
         return "The game has been lost, and your reputation is zero. Would you like to try again?"
     # potential input and then re-loop
-    elif reputation < other_reputation and earnings < other_earnings:
-        pass
-    else:
-        return game_win(reputation, earnings)
+   # elif reputation < other_reputation and earnings < other_earnings:
+        # pass
+    # else:
+        # return game_win(reputation, earnings)
         # or maybe other way arounf??
-
+# i think i need the different cafes defined in main. ill have nenuki do that !!!!!!!
 def determine_winner(player_cafe, rival_cafe):
-    pass
+    if (player_cafe["Profit"] > rival_cafe["Profit"] and 
+            player_cafe["reputation"] > rival_cafe["reputation"]):
+        return "The player's cafe has won!"
+    elif (rival_cafe["Profit"] > player_cafe["Profit"] and 
+            rival_cafe["reputation"] > player_cafe["reputation"]):
+        return "The rival's cafe has won!"
+    else:
+        return "Tie; neither cafe wins"
 
 def result_table():
     pass
