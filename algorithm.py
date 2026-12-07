@@ -233,11 +233,11 @@ def simulate_round(cafe, other_reputation, event, stock_orders, prices, employee
         else:
             goal_earnings = goal_earnings * 60
         
-        results = {"Customers": customers, "Demand": drink_demand, "Sales": sales,
+        daily_result = {"Customers": customers, "Demand": drink_demand, "Sales": sales,
                    "Revenue": earnings, "Expenses": total_expenses, "Profit": profit,
                    "Money": cafe.money, "Reputation": cafe.reputation}
             
-        return results 
+        return daily_result 
 
 # need to get the decisions from the rival cafe
 def get_rival_results(event):
@@ -299,7 +299,15 @@ def compare_day(player_results, rival_results):
 
 
 def record_day(day, event, player_results, rival_results):
-    results = # day event profit rep money customers result
+    daily_result = compare_day(player_results, rival_results)
+    results = {"Day": day, "Event": event["NAME"], "Player's profit": player_results["profit"], 
+               "Rival's profit": rival_results["profit"], "Player's reputation": player_results["reputation"],
+               "Rival's reputation": rival_results["reputation"], "Player's money": [player_results],
+               "Rival's money": rival_results["money"], "Player's customers": player_results["customers"],
+               "Rival's customers": rival_results["customers"], "Results": daily_result}
+    
+    # why is it saying that its not defined
+    # day event profit rep money customers result
 
 
 def game_win(reputation, earnings, other_reputation, other_earnings):
