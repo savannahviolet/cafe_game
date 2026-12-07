@@ -1,6 +1,6 @@
 
 from abc import ABC, abstractmethod
-from drinks_class import Drinks
+from drinks_class import Drink
 from cafe_status import CafeStatus
 
 # Core settings
@@ -75,6 +75,44 @@ class DailyEvent(ABC):
     def __str__(self):
         return f"---- Daily Event : {self.name} ----\n{self.description}"
 
+# creating the daily events
+
+class InventoryEvent(DailyEvent): # event that effects stock
+    def __init__(self, name, description: str, stock) -> None:
+        super().__init__(name, description)
+        self.stock = stock
+
+    def apply_modifiers(self, mods: DailyModifiers):
+        mods.stock *= self.stock
+
+class TrafficEvent(DailyEvent): # event that effects traffic and weather
+    def __init__(self, name, description: str, hot, cold, traffic) -> None:
+        super().__init__(name, description)
+        self.hot = hot
+        self.cold = cold
+        self.traffic = traffic
+
+    def apply_modifiers(self, mods: DailyModifiers):
+        mods.hot *= self.hot
+        mods.cold *= self.cold
+        mods.traffic *= self.traffic
+
+
+class WeatherEvent(DailyEvent): # event that effects weather
+    def __init__(self, name, description: str, cold) -> None:
+        super().__init__(name, description)
+        self.cold = cold
+
+    def apply_modifiers(self, mods: DailyModifiers):
+        mods.cold *= self.cold
+
+class ReputationEvent(DailyEvent): # event that effects reputation
+    def __init__(self, name, description: str, reputation) -> None:
+        super().__init__(name, description)
+        self.reputation = reputation
+
+    def apply_modifiers(self, mods: DailyModifiers):
+        mods.reputation *= self.reputation
 
 
     
