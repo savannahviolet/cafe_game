@@ -241,7 +241,7 @@ def simulate_round(cafe, other_reputation, event, stock_orders, prices, employee
 
 # need to get the decisions from the rival cafe
 def get_rival_results(event):
-    other_prices = {}
+    rival_prices = {}
     
     for item in _MENU:
         cost, price_range, temperature, appeal = _MENU[item]
@@ -260,6 +260,16 @@ def get_rival_results(event):
         # i think based on the calculations for normal event, total is 80
         elif event["NAME"] == "School Fair" or event["NAME"] == "Exam Day":
             rival_stock = {"Latte": 25, "Espresso": 20, "Ice Coffee": 25, "Smoothie": 10}
+        else:
+            rival_stock = {"Latte": 20, "Espresso": 15, "Ice Coffee": 15, "Smoothie": 10}
+            
+        # traffic 
+        if event["TRAFFIC"] >= 1.5:
+            rival_employees = 2
+        else:
+            rival_employees = 1
+            
+        return rival_stock, rival_prices, rival_employees
 # employees
 
 # rep (?)
@@ -268,17 +278,24 @@ def get_rival_results(event):
         # goal earnings for each day have to be calculated based on mean price of the drinks.
         # ill figure that out 
         # placed on line 224 !!!!!!!!!!!!
-        goal_earnings = (low_price + high_price ) / 2
+        # goal_earnings = (low_price + high_price ) / 2
         
-        if event["NAME"] == "School Fair" or event["NAME"] == "Exam Day":        
-            goal_earnings = goal_earnings * 80
-        else:
-            goal_earnings = goal_earnings * 60
+       #  if event["NAME"] == "School Fair" or event["NAME"] == "Exam Day":        
+            # goal_earnings = goal_earnings * 80
+        # else:
+            # goal_earnings = goal_earnings * 60
         
         
         
 def compare_day(player_results, rival_results):
-    if (player_results["Profit"] > rival_results["Profit"] and )
+    if (player_results["Profit"] > rival_results["Profit"] and 
+        player_results["reputation"] > rival_results["reputation"]):
+        return "Player is winning"
+    elif (rival_results["Profit"] > player_results["Profit"] and 
+        rival_results["reputation"] > player_results["reputation"]):
+        return "Rival is winning"
+    else:
+        return "Tie; neither is winning"
 
 
 def record_day(day, event, player_results, rival_results):
