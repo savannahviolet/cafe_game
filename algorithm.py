@@ -48,35 +48,6 @@ BUY_RATE = 0.6 # 60% of passerbys want a drink at all. increasing reputation can
 CUSTOMERS_PER_EMPLOYEE = 60 # how many customers can one employee serve per day
 EMPLOYEE_COST = 60 # how much to get aditional employees (or we can make it cost per day)
 
-<<<<<<< HEAD
-=======
-# i'm not sure if i need to do this or someone else does, but user's cafe needs to be created
-# and maybe build menu?
-# we need the starting recommended amount for the user
-# how do we have the user choose the proce?
-def build_menu():
-    drinks = []
-    for item in _MENU:
-        cost, price_range, temperature, appeal = _MENU[item]
-        low_price, high_price = price_range 
-        original_price = (low_price + high_price) / 2
-        drink_indv = Drink(item, original_price, temperature, 0, 0, 0)
-        drinks.append(drink_indv)
-        
-def create_cafe():
-    drink_list = build_menu()
-    
-    cafe = CafeStatus(STARTING_MONEY, drink_list, STARTING_EMPLOYEES, STARTING_REPUTATION)
-
-
-
-DAY_1 = DailyModifiers(1.0, 1.0, 1.0, 1.0, 0.0) #im not sure whether i'm gonna use 1 and have the avg amount of hot vs cold drinks or just 0.5 as base for half of all total sold
-DAY_2 = DailyModifiers(1.0, 1.5, 0.5, 1.0, 0.0)
-DAY_3 = DailyModifiers(1.5, 1.0, 1.0, 1.0, 0.0)
-DAY_4 = DailyModifiers(1.0, 0.25, 1.75, 1.0, 0.0)
-DAY_5 = DailyModifiers(0.5, 1.0, 1.0, 1.0, 0.0)
-
->>>>>>> ab1956e (Git deleted everything from my branch so I added everything again.)
 # did we write down all the events? if so i can just come up with some 
 # numbers as day. use dict each piece of info i think needs to be another dictionary
 # name, traffic, amount/proportion of each item sold
@@ -90,36 +61,21 @@ def calculate_customers(reputation, event):
     """Calculates the estimated number of customers based on reputation and daily events."""
 
     base_rate = BASE_PASSERBY * BUY_RATE
-<<<<<<< HEAD
     # i think i need to delete the dict. is it x.x.x?? to get the part of another thing
     base_rate = base_rate * event["TRAFFIC"]
-=======
-    event_rate = base_rate * event["TRAFFIC"]
->>>>>>> ab1956e (Git deleted everything from my branch so I added everything again.)
     if reputation >= 0 and reputation < 1:
         estimated_customers = base_rate - 20
     elif reputation < 2.0 and reputation >= 1.0:
         estimated_customers = base_rate - 10
-<<<<<<< HEAD
     elif reputation >= 2.0 and reputation < 3.0:
         estimated_customers = base_rate
     elif reputation < 4.0 and reputation >= 3.0:
-=======
-    elif reputation >= 2.0 and reputation <= 3.0:
-        estimated_customers = base_rate
-    elif reputation <= 4.0 and reputation > 3.0:
->>>>>>> ab1956e (Git deleted everything from my branch so I added everything again.)
         estimated_customers = base_rate + 10
     elif reputation <= 5.0 and reputation >= 4.0:
         estimated_customers = base_rate + 20
     else:
         raise ValueError
     return estimated_customers
-<<<<<<< HEAD
-
-=======
-   
->>>>>>> ab1956e (Git deleted everything from my branch so I added everything again.)
 # workflow
 # calculate demand based on event 
 # calculate reputation based on demand reach
@@ -139,11 +95,7 @@ def calculate_demand(drink, event, estimated_customers):
     # normal day, hot, cold, exam day
     # bcs its in a loop and event is chosen, each val changes. no different things for each day i think
     if temperature == "hot":
-<<<<<<< HEAD
         demand = demand * event["HOT"]
-=======
-        demand = demand * event["HOT"]   
->>>>>>> ab1956e (Git deleted everything from my branch so I added everything again.)
     else:
         demand = demand * event["COLD"]
     # i need to adjist demand based on the selling price
@@ -154,12 +106,9 @@ def calculate_demand(drink, event, estimated_customers):
         demand = demand * 0.75
     else:
         demand = demand * 1.0
-<<<<<<< HEAD
     return demand
 
 
-=======
->>>>>>> ab1956e (Git deleted everything from my branch so I added everything again.)
 
 def calculate_reputation(drinks, cafe, reputation):
     change_in_rep = 0
@@ -176,15 +125,10 @@ def calculate_reputation(drinks, cafe, reputation):
     if reputation < 0:
         raise ValueError
     elif reputation > 5:
-<<<<<<< HEAD
         reputation = 5      
     new_reputation = cafe.reputation + change_in_rep
     
 
-=======
-        reputation = 5
-    
->>>>>>> ab1956e (Git deleted everything from my branch so I added everything again.)
 # now use all of this to simulate a day
 def simulate_round(cafe, other_reputation, event, stock_orders, prices, employees):
     for name in cafe.inventory:
@@ -210,13 +154,9 @@ def simulate_round(cafe, other_reputation, event, stock_orders, prices, employee
             drink = cafe.inventory[item]
             
             drink_demand = calculate_demand(drink, event, estimated_customers=customers)
-<<<<<<< HEAD
         
     
 
-=======
-    
->>>>>>> ab1956e (Git deleted everything from my branch so I added everything again.)
 def game_win(reputation, earnings, other_reputation, other_earnings):
     if reputation > other_reputation and earnings > other_earnings:
         pass
@@ -230,10 +170,6 @@ def game_over(reputation, earnings, other_reputation, other_earnings):
         pass
     else:
         return game_win(reputation, earnings)
-<<<<<<< HEAD
         # or maybe other way arounf??
 
     
-=======
-        # or maybe other way arounf??
->>>>>>> ab1956e (Git deleted everything from my branch so I added everything again.)
