@@ -32,11 +32,13 @@ def build_menu():
         original_price = (low_price + high_price) / 2
         drink_indv = Drink(item, original_price, temperature, 0, 0, 0)
         drinks.append(drink_indv)
+    return drinks
         
 def create_cafe():
     drink_list = build_menu()
     
     cafe = CafeStatus(STARTING_MONEY, drink_list, STARTING_EMPLOYEES, STARTING_REPUTATION)
+    return cafe 
 
 
 # Demand operations
@@ -104,16 +106,16 @@ def calculate_demand(drink, event, estimated_customers):
         demand = demand * 1.1
     elif drink.price > round(high_price):
         demand = demand * 0.75
-    else:
         demand = demand * 1.0
     return demand
 
 
 
-def calculate_reputation(drinks, cafe, reputation):
+def calculate_reputation(cafe, demands, sales):
     change_in_rep = 0
-    for drink in drinks:
-        cost, price_range, temperature, appeal = _MENU[drink.name]
+    for item in cafe.inventory:
+        drink = cafe.inventory[item]
+        cost, price_range, temperature, appeal = _MENU[item.name]
         low_price, high_price = price_range
         if drink.price < low_price:
             change_in_rep += 0.2
@@ -121,12 +123,24 @@ def calculate_reputation(drinks, cafe, reputation):
             change_in_rep -= 0.4
         else:
             change_in_rep += 0.4
+        # i need to calculate the demand met to see if that changes the rep as well
+        total_demand = 0
+        total_sold = 0
+        
+        for item in demands:
+            if total_demand > 0:
+                if total_sold - total_demand >= 0:
+                    change_in_rep += 0.3
+                elif total_sold - total_demand < 0:
+                    change_in_rep -= 0.3
     # must keep reputation between 0 and 5
     if reputation < 0:
         raise ValueError
     elif reputation > 5:
         reputation = 5      
     new_reputation = cafe.reputation + change_in_rep
+    cafe.reputation = new_reputation
+    return new_reputation
     
 
 # now use all of this to simulate a day
@@ -139,13 +153,28 @@ def simulate_round(cafe, other_reputation, event, stock_orders, prices, employee
         for name in cafe.inventory:
             cost, price_range, temperature, appeal = _MENU[name]
             drink_amount = stock_orders[name]
+            # i forgot to get limits... oops
+        if drink_amount < 0:
+            raise ValueError
             # calculate the amount a user is purchasing
         chosen_costs = chosen_costs + (cost * drink_amount)
-        employee_cost = employees * EMPLOYEE_COST
+        employee_cost2 = employees * EMPLOYEE_COST
+        # putting a 2 just to ensure that py doesnt treat both as the same value
+        
+        # should i put toal expenses here? 
+        # check parameters for whole project
+        total_expenses = chosen_costs + employee_cost2
+        
+        if total_expenses > cafe.money:
+            raise ValueError("Your cafe does not have enough money. \n")
+        # i realize i need to make messages...oops
         # add the puchased stock to inventory, amount is current stock plus purchased
         for item in cafe.inventory:
             drink = cafe.inventory[item]
             drink.stock = drink.stock + stock_orders[item]
+            
+        # how do i make sure the number of employees updates?
+        cafe.employees = employees
             
         # use calculate customers function 
         customers = calculate_customers(cafe.reputation, other_reputation, event)
@@ -153,23 +182,56 @@ def simulate_round(cafe, other_reputation, event, stock_orders, prices, employee
         for item in cafe.inventory:
             drink = cafe.inventory[item]
             
-            drink_demand = calculate_demand(drink, event, estimated_customers=customers)
+            demand = calculate_demand(drink, event, customers)
+            # use the same value 
             demand = drink_demand[item]
             
+            
+            
         sales = {}
-        earnings = 0
         
         for item in cafe.inventory:
             drink = cafe.inventory[name]
             demand = drink_demand[item]
             
+        # adding employee parameters, i forgot that those should change value
+        # not too sure about keeping it in. discuss with team
+        # ensure that user doesnt sell more than they have
+        # amount sold should not go over the amount the user has
+        # i thm they equal if sold goes over
+        # should employee count be separate?
+        amount_sold = demand
+        if amount_sold > drink.stock:
+            amount_sold = drink.stock
+            
+        # no else 
+        drink.stock = drink.stock - amount_sold
+        # need to know how many times drink was sold to update the value
+        drink.times_sold += amount_sold
+        
+        
+        
+        earnings = 0
            # not sure how to do the amount sold and earlings yet, but i can make outline and work backwards
+        earnings += (amount_sold * drink.price)
            
-        profit = revenue - total_expenses
+        profit = earnings - total_expenses
         
         cafe.money = cafe.money + earnings
         
         calculate_reputation(cafe, drink_demand, sales)
+        
+        # we will put goal earnings here for now
+        cost, price_range, temperature, appeal = _MENU[name]
+        low_price, high_price = price_range
+        
+        
+        goal_earnings = (low_price + high_price ) / 2
+        
+        if event["NAME"] == "School Fair" or event["NAME"] == "Exam Day":        
+            goal_earnings = goal_earnings * 80
+        else:
+            goal_earnings = goal_earnings * 60
         
         results = {"Customers": customers, "Demand": drink_demand, "Sales": sales,
                    "Revenue": earnings, "Expenses": total_expenses, "Profit": profit,
@@ -185,11 +247,36 @@ def get_rival_results(event):
         cost, price_range, temperature, appeal = _MENU[item]
         low_price, high_price = price_range
         
-        other_prices = (low_price + high_price) / 2
+        rival_prices = (low_price + high_price) / 2
+        # not sure if i should do more to make it more likely that the other cafe loses
         
+        # i think we should make both have 60
         if event["NAME"] == "Cold Day":
-            pass
+            rival_stock = {"Latte": 30, "Espresso": 25, "Ice Coffee": 5, "Smoothie": 10}
+        elif event["NAME"] == "Hot Day": 
+            rival_stock = {"Latte": 5, "Espresso": 10, "Ice Coffee": 30, "Smoothie": 25}
+            
+        # how should i do exam day?
+        # i think based on the calculations for normal event, total is 80
+        elif event["NAME"] == "School Fair" or event["NAME"] == "Exam Day":
+            rival_stock = {"Latte": 25, "Espresso": 20, "Ice Coffee": 25, "Smoothie": 10}
+# employees
 
+# rep (?)
+        # if rep is 4.0 at our cafe, -0.4 at rival? if rep is 5.0, -1.0
+        # if our cafe's earnings are past a goal/threshold, loss in earnings for opposing cafe
+        # goal earnings for each day have to be calculated based on mean price of the drinks.
+        # ill figure that out 
+        # placed on line 224 !!!!!!!!!!!!
+        goal_earnings = (low_price + high_price ) / 2
+        
+        if event["NAME"] == "School Fair" or event["NAME"] == "Exam Day":        
+            goal_earnings = goal_earnings * 80
+        else:
+            goal_earnings = goal_earnings * 60
+        
+        
+        
 def compare_day(player_results, rival_results):
     if (player_results["Profit"] > rival_results["Profit"] and )
 
