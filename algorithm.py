@@ -335,7 +335,9 @@ def determine_winner(player_cafe, rival_cafe):
     else:
         return "Tie; neither cafe wins"
 
-def result_table():
-    pass
+# def result_table(history):
 # look up how to make histogram
-    pd.DataFrame(histogram)
+# df.hist?
+   # table = df.hist 
+# i think i need to write the results to the JSON, and then read the JSON again? or should another person do that?
+# could be under cafe status?
