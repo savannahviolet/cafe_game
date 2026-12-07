@@ -176,8 +176,27 @@ def simulate_round(cafe, other_reputation, event, stock_orders, prices, employee
                    "Money": cafe.money, "Reputation": cafe.reputation}
             
         return results 
-                    
+
+# need to get the decisions from the rival cafe
+def get_rival_results(event):
+    other_prices = {}
     
+    for item in _MENU:
+        cost, price_range, temperature, appeal = _MENU[item]
+        low_price, high_price = price_range
+        
+        other_prices = (low_price + high_price) / 2
+        
+        if event["NAME"] == "Cold Day":
+            pass
+
+def compare_day(player_results, rival_results):
+    if (player_results["Profit"] > rival_results["Profit"] and )
+
+
+def record_day(day, event, player_results, rival_results):
+    results = # day event profit rep money customers result
+
 
 def game_win(reputation, earnings, other_reputation, other_earnings):
     if reputation > other_reputation and earnings > other_earnings:
@@ -194,5 +213,10 @@ def game_over(reputation, earnings, other_reputation, other_earnings):
         return game_win(reputation, earnings)
         # or maybe other way arounf??
 
-    
-# abcabc
+def determine_winner(player_cafe, rival_cafe):
+    pass
+
+def result_table():
+    pass
+# look up how to make histogram
+    pd.DataFrame(histogram)
