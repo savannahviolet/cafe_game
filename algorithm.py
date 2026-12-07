@@ -154,7 +154,29 @@ def simulate_round(cafe, other_reputation, event, stock_orders, prices, employee
             drink = cafe.inventory[item]
             
             drink_demand = calculate_demand(drink, event, estimated_customers=customers)
+            demand = drink_demand[item]
+            
+        sales = {}
+        earnings = 0
         
+        for item in cafe.inventory:
+            drink = cafe.inventory[name]
+            demand = drink_demand[item]
+            
+           # not sure how to do the amount sold and earlings yet, but i can make outline and work backwards
+           
+        profit = revenue - total_expenses
+        
+        cafe.money = cafe.money + earnings
+        
+        calculate_reputation(cafe, drink_demand, sales)
+        
+        results = {"Customers": customers, "Demand": drink_demand, "Sales": sales,
+                   "Revenue": earnings, "Expenses": total_expenses, "Profit": profit,
+                   "Money": cafe.money, "Reputation": cafe.reputation}
+            
+        return results 
+                    
     
 
 def game_win(reputation, earnings, other_reputation, other_earnings):
