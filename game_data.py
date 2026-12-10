@@ -99,12 +99,16 @@ class TrafficEvent(DailyEvent): # event that effects traffic and weather
 
 
 class WeatherEvent(DailyEvent): # event that effects weather
-    def __init__(self, name, description: str, cold) -> None:
+    def __init__(self, name, description: str, cold, hot, traffic) -> None:
         super().__init__(name, description)
         self.cold = cold
+        self.hot = hot
+        self.traffic = traffic
 
     def apply_modifiers(self, mods: DailyModifiers):
         mods.cold *= self.cold
+        mods.hot *= self.hot
+        mods.traffic *= self.traffic
 
 class ReputationEvent(DailyEvent): # event that effects reputation
     def __init__(self, name, description: str, reputation) -> None:
@@ -112,10 +116,13 @@ class ReputationEvent(DailyEvent): # event that effects reputation
         self.reputation = reputation
 
     def apply_modifiers(self, mods: DailyModifiers):
-        mods.reputation *= self.reputation
+        mods.reputation += self.reputation
 
 
     
 daily_events = [
-
+    InventoryEvent("Supply Shortage", "Oh no!! Your suppliers latest shipment got robed, only a part of your stock arived", stock=0.7),
+    TrafficEvent("Block Party!", "The block party brings huge crowds past your cafe!", hot=1.0, cold=1.0, traffic=1.5),
+    WeatherEvent("Rainstorm", "Heavy rain keeps people indoors, but people seem to be seeking some warm drinks", cold=0.8, hot=1.2, traffic=0.7),
+    ReputationEvent("Owner Canceled?", "A post on social media is canceling the owner of the rival cafe. I guess this is good for you...", reputation=0.3)
 ]
