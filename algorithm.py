@@ -233,15 +233,15 @@ def simulate_round(cafe, other_reputation, event, stock_orders, prices, employee
         else:
             goal_earnings = goal_earnings * 60
         
-        results = {"Customers": customers, "Demand": drink_demand, "Sales": sales,
+        daily_result = {"Customers": customers, "Demand": drink_demand, "Sales": sales,
                    "Revenue": earnings, "Expenses": total_expenses, "Profit": profit,
                    "Money": cafe.money, "Reputation": cafe.reputation}
             
-        return results 
+        return daily_result 
 
 # need to get the decisions from the rival cafe
 def get_rival_results(event):
-    other_prices = {}
+    rival_prices = {}
     
     for item in _MENU:
         cost, price_range, temperature, appeal = _MENU[item]
@@ -260,6 +260,16 @@ def get_rival_results(event):
         # i think based on the calculations for normal event, total is 80
         elif event["NAME"] == "School Fair" or event["NAME"] == "Exam Day":
             rival_stock = {"Latte": 25, "Espresso": 20, "Ice Coffee": 25, "Smoothie": 10}
+        else:
+            rival_stock = {"Latte": 20, "Espresso": 15, "Ice Coffee": 15, "Smoothie": 10}
+            
+        # traffic 
+        if event["TRAFFIC"] >= 1.5:
+            rival_employees = 2
+        else:
+            rival_employees = 1
+            
+        return rival_stock, rival_prices, rival_employees
 # employees
 
 # rep (?)
@@ -268,21 +278,36 @@ def get_rival_results(event):
         # goal earnings for each day have to be calculated based on mean price of the drinks.
         # ill figure that out 
         # placed on line 224 !!!!!!!!!!!!
-        goal_earnings = (low_price + high_price ) / 2
+        # goal_earnings = (low_price + high_price ) / 2
         
-        if event["NAME"] == "School Fair" or event["NAME"] == "Exam Day":        
-            goal_earnings = goal_earnings * 80
-        else:
-            goal_earnings = goal_earnings * 60
+       #  if event["NAME"] == "School Fair" or event["NAME"] == "Exam Day":        
+            # goal_earnings = goal_earnings * 80
+        # else:
+            # goal_earnings = goal_earnings * 60
         
         
         
 def compare_day(player_results, rival_results):
-    if (player_results["Profit"] > rival_results["Profit"] and )
+    if (player_results["Profit"] > rival_results["Profit"] and 
+        player_results["reputation"] > rival_results["reputation"]):
+        return "Player is winning"
+    elif (rival_results["Profit"] > player_results["Profit"] and 
+        rival_results["reputation"] > player_results["reputation"]):
+        return "Rival is winning"
+    else:
+        return "Tie; neither is winning"
 
 
 def record_day(day, event, player_results, rival_results):
-    results = # day event profit rep money customers result
+    daily_result = compare_day(player_results, rival_results)
+    results = {"Day": day, "Event": event["NAME"], "Player's profit": player_results["profit"], 
+               "Rival's profit": rival_results["profit"], "Player's reputation": player_results["reputation"],
+               "Rival's reputation": rival_results["reputation"], "Player's money": [player_results],
+               "Rival's money": rival_results["money"], "Player's customers": player_results["customers"],
+               "Rival's customers": rival_results["customers"], "Results": daily_result}
+    
+    # why is it saying that its not defined
+    # day event profit rep money customers result
 
 
 def game_win(reputation, earnings, other_reputation, other_earnings):
@@ -290,20 +315,29 @@ def game_win(reputation, earnings, other_reputation, other_earnings):
         pass
     
 
-def game_over(reputation, earnings, other_reputation, other_earnings):
-    if reputation == 0:
+def game_over(reputation, earnings, other_reputation, other_earnings, cafe):
+    if reputation == 0 or cafe.money <= 0:
         return "The game has been lost, and your reputation is zero. Would you like to try again?"
     # potential input and then re-loop
-    elif reputation < other_reputation and earnings < other_earnings:
-        pass
-    else:
-        return game_win(reputation, earnings)
+   # elif reputation < other_reputation and earnings < other_earnings:
+        # pass
+    # else:
+        # return game_win(reputation, earnings)
         # or maybe other way arounf??
-
+# i think i need the different cafes defined in main. ill have nenuki do that !!!!!!!
 def determine_winner(player_cafe, rival_cafe):
-    pass
+    if (player_cafe["Profit"] > rival_cafe["Profit"] and 
+            player_cafe["reputation"] > rival_cafe["reputation"]):
+        return "The player's cafe has won!"
+    elif (rival_cafe["Profit"] > player_cafe["Profit"] and 
+            rival_cafe["reputation"] > player_cafe["reputation"]):
+        return "The rival's cafe has won!"
+    else:
+        return "Tie; neither cafe wins"
 
-def result_table():
-    pass
+# def result_table(history):
 # look up how to make histogram
-    pd.DataFrame(histogram)
+# df.hist?
+   # table = df.hist 
+# i think i need to write the results to the JSON, and then read the JSON again? or should another person do that?
+# could be under cafe status?
