@@ -21,4 +21,6 @@ class CafeStatus:
             self._reputation = 5.0
         else:
             raise ValueError("Reputation level must be greater than or equal to 0.1")
-        
+    
+    # histogram goes here?
+# import pandas, will save cafe updates to a file, read file, .hist() results

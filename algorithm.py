@@ -14,8 +14,18 @@ _MENU = {
     "Smoothie" : (1.80, (4.50, 6.50), "cold", 0.15)
 }
 
+
+# did we write down all the events? if so i can just come up with some 
+# numbers as day. use dict each piece of info i think needs to be another dictionary
+# name, traffic, amount/proportion of each item sold
+EVENTS = {1: {"NAME": "Normal Day", "TRAFFIC": 1.0, "HOT": 1.0, "COLD": 1.0}, 
+          2: {"NAME": "Cold Day", "TRAFFIC": 1.0, "HOT": 1.5, "COLD": 0.5}, #more hot drinks = good
+          3: {"NAME": "Normal Day", "TRAFFIC": 1.0, "HOT": 1.0, "COLD": 1.0}, #more employees for more customers = good
+          4: {"NAME": "Hot Day", "TRAFFIC": 1.0, "HOT": 0.5, "COLD": 1.5},  # more hot drinks = good
+          5: {"NAME": "Exam Day", "TRAFFIC": 1.5, "HOT": 1.0, "COLD": 1.0}} #more employees for more customers = good
+
 STARTING_MONEY = 300.0
-TARTGET_MONEY = 1000.0
+# TARTGET_MONEY = 1000.0 not sure we are using this?
 TOTAL_DAYS = 5 
 STARTING_REPUTATION = 2.5
 STARTING_EMPLOYEES = 1
@@ -29,9 +39,9 @@ def build_menu():
     for item in _MENU:
         cost, price_range, temperature, appeal = _MENU[item]
         low_price, high_price = price_range 
-        original_price = (low_price + high_price) / 2
-        drink_indv = Drink(item, original_price, temperature, 0, 0, 0)
-        drinks.append(drink_indv)
+        given_price = (low_price + high_price) / 2
+        drink = Drink(item, given_price, temperature, 0, 0, cost, price_range, appeal)
+        drinks.append(drink)
     return drinks
         
 def create_cafe():
@@ -50,14 +60,6 @@ BUY_RATE = 0.6 # 60% of passerbys want a drink at all. increasing reputation can
 CUSTOMERS_PER_EMPLOYEE = 60 # how many customers can one employee serve per day
 EMPLOYEE_COST = 60 # how much to get aditional employees (or we can make it cost per day)
 
-# did we write down all the events? if so i can just come up with some 
-# numbers as day. use dict each piece of info i think needs to be another dictionary
-# name, traffic, amount/proportion of each item sold
-EVENTS = {1: {"NAME": "Normal Day", "TRAFFIC": 0.6, "HOT": 1.0, "COLD": 1.0}, 
-          2: {"NAME": "Cold Day", "TRAFFIC": 1.0, "HOT": 1.5, "COLD": 0.5}, #more hot drinks = good
-          3: {"NAME": "Normal Day", "TRAFFIC": 0.6, "HOT": 1.0, "COLD": 1.0}, #more employees for more customers = good
-          4: {"NAME": "Hot Day", "TRAFFIC": 1.0, "HOT": 0.5, "COLD": 1.5},  # more hot drinks = good
-          5: {"NAME": "Exam Day", "TRAFFIC": 1.5, "HOT": 1.0, "COLD": 1.0}} #more employees for more customers = good
 
 def calculate_customers(reputation, event):
     """Calculates the estimated number of customers based on reputation and daily events."""
@@ -90,18 +92,16 @@ def calculate_customers(reputation, event):
 # do i need to capitalize each event?? like the word?
 # plan on making for event in EVENTS loop at end, so this is run as a loop through each day
 def calculate_demand(drink, event, estimated_customers):
-    """Calculate how many customers want a specific type of drink."""
-    cost, price_range, temperature, appeal = _MENU[drink.name]
-    # undo tuples with commas
-    demand = estimated_customers * appeal
+    """Calculate how many customers want a specific type of drink."""    # undo tuples with commas
+    demand = estimated_customers * drink.appeal
     # normal day, hot, cold, exam day
     # bcs its in a loop and event is chosen, each val changes. no different things for each day i think
-    if temperature == "hot":
+    if drink.temperature == "hot":
         demand = demand * event["HOT"]
     else:
         demand = demand * event["COLD"]
     # i need to adjist demand based on the selling price
-    low_price, high_price = price_range
+    low_price, high_price = drink.price_range
     if drink.price < round(low_price): # does this let you round the number value
         demand = demand * 1.1
     elif drink.price > round(high_price):
@@ -115,8 +115,8 @@ def calculate_reputation(cafe, demands, sales):
     change_in_rep = 0
     for item in cafe.inventory:
         drink = cafe.inventory[item]
-        cost, price_range, temperature, appeal = _MENU[item.name]
-        low_price, high_price = price_range
+        # i realize i do this multiple times, so idk if i need to do this again cost, price_range, temperature, appeal = _MENU[item.name]
+        low_price, high_price = drink.price_range
         if drink.price < low_price:
             change_in_rep += 0.2
         elif drink.price > high_price:
@@ -128,13 +128,18 @@ def calculate_reputation(cafe, demands, sales):
         total_sold = 0
         
         for item in demands:
-            if total_demand > 0:
-                if total_sold - total_demand >= 0:
-                    change_in_rep += 0.3
-                elif total_sold - total_demand < 0:
-                    change_in_rep -= 0.3
+            # i forgot to give demands the values
+            total_demand += demands[item]
+            total_sold += sales[item]
+            
+        if total_demand > 0:
+            if total_sold - total_demand >= 0:
+                change_in_rep += 0.3
+            elif total_sold - total_demand < 0:
+                change_in_rep -= 0.3
     # must keep reputation between 0 and 5
     if reputation < 0:
+        # might make a game_over for this earlier on
         raise ValueError
     elif reputation > 5:
         reputation = 5      
@@ -145,19 +150,24 @@ def calculate_reputation(cafe, demands, sales):
 
 # now use all of this to simulate a day
 def simulate_round(cafe, other_reputation, event, stock_orders, prices, employees):
+    # should chosen costs be out the whole time?
+    # the chosen cost va;ue shpuld probs be out
+    chosen_costs = 0
+
     for name in cafe.inventory:
         drink = cafe.inventory[name]
     # how do i calculate drink price??
         drink.price = prices[name]
-        chosen_costs = 0
-        for name in cafe.inventory:
-            cost, price_range, temperature, appeal = _MENU[name]
-            drink_amount = stock_orders[name]
+        # i need to find all the other equal things  
+        drink_amount = stock_orders[name]
             # i forgot to get limits... oops
         if drink_amount < 0:
-            raise ValueError
+            raise ValueError("You cannot have negative stock.")
             # calculate the amount a user is purchasing
-        chosen_costs = chosen_costs + (cost * drink_amount)
+        chosen_costs = chosen_costs + (drink.cost * drink_amount)
+        # need to provide errors for every possibility to have a zero value
+        if employees < 1:
+            raise ValueError("You need at least one employee.")
         employee_cost2 = employees * EMPLOYEE_COST
         # putting a 2 just to ensure that py doesnt treat both as the same value
         
@@ -177,7 +187,7 @@ def simulate_round(cafe, other_reputation, event, stock_orders, prices, employee
         cafe.employees = employees
             
         # use calculate customers function 
-        customers = calculate_customers(cafe.reputation, other_reputation, event)
+        customers = calculate_customers(cafe.reputation, event)
         drink_demand = {}
         for item in cafe.inventory:
             drink = cafe.inventory[item]
@@ -213,25 +223,25 @@ def simulate_round(cafe, other_reputation, event, stock_orders, prices, employee
         
         earnings = 0
            # not sure how to do the amount sold and earlings yet, but i can make outline and work backwards
-        earnings += (amount_sold * drink.price)
+        earnings = earnings + (amount_sold * drink.price)
            
         profit = earnings - total_expenses
         
-        cafe.money = cafe.money + earnings
+        cafe.money = cafe.money + profit
         
         calculate_reputation(cafe, drink_demand, sales)
         
         # we will put goal earnings here for now
-        cost, price_range, temperature, appeal = _MENU[name]
-        low_price, high_price = price_range
+       # cost, price_range, temperature, appeal = _MENU[name]
+        # low_price, high_price = price_range
         
         
-        goal_earnings = (low_price + high_price ) / 2
+      #  goal_earnings = (low_price + high_price ) / 2
         
-        if event["NAME"] == "School Fair" or event["NAME"] == "Exam Day":        
-            goal_earnings = goal_earnings * 80
-        else:
-            goal_earnings = goal_earnings * 60
+       # if event["NAME"] == "School Fair" or event["NAME"] == "Exam Day":        
+           # goal_earnings = goal_earnings * 80
+      #  else:
+           # goal_earnings = goal_earnings * 60
         
         daily_result = {"Customers": customers, "Demand": drink_demand, "Sales": sales,
                    "Revenue": earnings, "Expenses": total_expenses, "Profit": profit,
@@ -247,7 +257,7 @@ def get_rival_results(event):
         cost, price_range, temperature, appeal = _MENU[item]
         low_price, high_price = price_range
         
-        rival_prices = (low_price + high_price) / 2
+        rival_prices[item] = (low_price + high_price) / 2
         # not sure if i should do more to make it more likely that the other cafe loses
         
         # i think we should make both have 60
@@ -296,16 +306,16 @@ def compare_day(player_results, rival_results):
         return "Rival is winning"
     else:
         return "Tie; neither is winning"
-
+# realized punctuation and caps have errors. check in next run through
 
 def record_day(day, event, player_results, rival_results):
     daily_result = compare_day(player_results, rival_results)
-    results = {"Day": day, "Event": event["NAME"], "Player's profit": player_results["profit"], 
-               "Rival's profit": rival_results["profit"], "Player's reputation": player_results["reputation"],
-               "Rival's reputation": rival_results["reputation"], "Player's money": [player_results],
-               "Rival's money": rival_results["money"], "Player's customers": player_results["customers"],
-               "Rival's customers": rival_results["customers"], "Results": daily_result}
-    
+    results = {"Day": day, "Event": event["NAME"], "Player's profit": player_results["Profit"], 
+               "Rival's profit": rival_results["Profit"], "Player's reputation": player_results["Reputation"],
+               "Rival's reputation": rival_results["Reputation"], "Player's money": player_results["Money"],
+               "Rival's money": rival_results["Money"], "Player's customers": player_results["Customers"],
+               "Rival's customers": rival_results["Customers"], "Results": daily_result}
+    return results 
     # why is it saying that its not defined
     # day event profit rep money customers result
 
@@ -325,12 +335,13 @@ def game_over(reputation, earnings, other_reputation, other_earnings, cafe):
         # return game_win(reputation, earnings)
         # or maybe other way arounf??
 # i think i need the different cafes defined in main. ill have nenuki do that !!!!!!!
+# profit counts one day, money counts total
 def determine_winner(player_cafe, rival_cafe):
-    if (player_cafe["Profit"] > rival_cafe["Profit"] and 
-            player_cafe["reputation"] > rival_cafe["reputation"]):
+    if (player_cafe.money > rival_cafe.money and 
+            player_cafe.reputation > rival_cafe.reputation):
         return "The player's cafe has won!"
-    elif (rival_cafe["Profit"] > player_cafe["Profit"] and 
-            rival_cafe["reputation"] > player_cafe["reputation"]):
+    elif (rival_cafe.money > player_cafe.money and 
+            rival_cafe.reputation > player_cafe.reputation):
         return "The rival's cafe has won!"
     else:
         return "Tie; neither cafe wins"
@@ -341,3 +352,9 @@ def determine_winner(player_cafe, rival_cafe):
    # table = df.hist 
 # i think i need to write the results to the JSON, and then read the JSON again? or should another person do that?
 # could be under cafe status?
+
+# send to csv ?
+def write_results (results):
+    
+# slides say nothing about how to write to a csv
+    df = pd.DataFrame([results])
