@@ -43,7 +43,33 @@ class Drink:
             raise ValueError("Stock amount must be greater than or equal to 0 (you cannot have half of a Drink in stock or a negative amount of a Drink in stock).")        
 
     def restock(self, amount: int):
-
+        """Adds purchased inventory to the Drink's current 'stock' amount."""
+        if isinstance(amount, bool) or not isinstance(amount, int):
+            raise TypeError("Restock amount must be an integer.")
+        if amount < 0:
+            raise ValueError("Restock amount cannot be negative.")
+        self.stock += amount
 
     def sell(self, demand: int):
+        """Processes customer demand against the available stock and returns units sold."""
+        if isinstance(demand, bool) or not isinstance(demand, int):
+            raise TypeError("Demand must be an integer.")
+        if demand < 0:
+            raise ValueError("Demand cannot be negative.")
 
+        actual_sold = min(demand, self.stock) # Returns the smaller number between the demand integer and the stock integer for a particular drink.
+        self.stock -= actual_sold         # Both this line and the next line modify the attributes for tha particular Drink
+        self.times_sold += actual_sold
+        return actual_sold
+
+
+
+
+
+
+
+
+
+
+
+        
