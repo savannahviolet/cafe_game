@@ -355,6 +355,16 @@ def determine_winner(player_cafe, rival_cafe):
 
 # send to csv ?
 def write_results (results):
-    
+    with open("hist_results.csv", "w") as r_file:
+        r_file.write("Day, Event, Player's profit, Rival's profit, Player's reputation, Rival's reputation, Player's money, Rival's Money, Player's customers, Rival's customers, Results")
 # slides say nothing about how to write to a csv
-    df = pd.DataFrame([results])
+# i think i would then write each final result to the csv?
+# would it be results[header/item]
+# do i do one big or all separated?
+# all separated to be safe for nowzzz
+        r_file.write(results["Day"], results["Event"], results["Player's profit"], results["Rival's profit"], results["Player's reputation"], results["Rival's reputation"], results["Player's money"], results["Rival's Money"], results["Player's customers"], results["Rival's customers"], results["Results"])
+    # do i need this  df = pd.DataFrame([results])
+# if im doing each dsy, do i need to write by day????
+# so confused
+# i think i have to do the first part at the beginning and write by day
+# i know i need headers, so i think i write by each header
