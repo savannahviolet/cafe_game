@@ -291,22 +291,29 @@ def get_rival_results(event):
         
 def compare_day(player_results, rival_results):
     if (player_results["Profit"] > rival_results["Profit"] and 
-        player_results["reputation"] > rival_results["reputation"]):
+        player_results["Reputation"] > rival_results["Reputation"]): ### Fixed some capitalization discrepancies between this compare_day function and the 
+                                                                     ### following record_day function (would've otherwise raised a 'KeyError'). - Cristian
         return "Player is winning"
     elif (rival_results["Profit"] > player_results["Profit"] and 
-        rival_results["reputation"] > player_results["reputation"]):
+        rival_results["Reputation"] > player_results["Reputation"]):
         return "Rival is winning"
     else:
         return "Tie; neither is winning"
-# realized punctuation and caps have errors. check in next run through
+# realized punctuation and caps have errors. check in next run through ### Resolved (good catch) - Cristian 
 
-def record_day(day, event, player_results, rival_results):
+def record_day(day, event, player_results, rival_results): ### Adjusted formating so that it is easier to read. - Cristian
     daily_result = compare_day(player_results, rival_results)
-    results = {"Day": day, "Event": event["NAME"], "Player's profit": player_results["Profit"], 
-               "Rival's profit": rival_results["Profit"], "Player's reputation": player_results["Reputation"],
-               "Rival's reputation": rival_results["Reputation"], "Player's money": player_results["Money"],
-               "Rival's money": rival_results["Money"], "Player's customers": player_results["Customers"],
-               "Rival's customers": rival_results["Customers"], "Results": daily_result}
+    results = {"Day": day, 
+               "Event": event["NAME"], 
+               "Player's profit": player_results["Profit"], 
+               "Rival's profit": rival_results["Profit"], 
+               "Player's reputation": player_results["Reputation"],
+               "Rival's reputation": rival_results["Reputation"], 
+               "Player's money": player_results["Money"],
+               "Rival's money": rival_results["Money"], 
+               "Player's customers": player_results["Customers"],
+               "Rival's customers": rival_results["Customers"], 
+               "Results": daily_result}
     return results 
     # why is it saying that its not defined
     # day event profit rep money customers result
