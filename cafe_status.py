@@ -2,11 +2,11 @@ import json
 from drinks_class import Drink
 
 class CafeStatus:
-    def __init__(self, money:float, inventory:list = None, employees:int = 0, reputation:float = 2.5): # Changes baseline default reputation from 0.1 to 2.5 to match 
-                                                                                                # STARTING REPUTATION variables.
+    def __init__(self, money:float, inventory:list = None, employees:int = 0, reputation:float = 2.5): # Changes baseline default reputation from 0.1 to 2.5 to match STARTING REPUTATION variables.
         self.money = money
         self._reputation = reputation
         self.employees = employees
+        self.history = []
         if inventory is not None:
             self.inventory = {drink.name: drink for drink in inventory} # Uses 'drink' as an iterator to go 
                                                                         # through the inventory of 'Drink' objects.
@@ -52,3 +52,9 @@ class CafeStatus:
 
     # histogram goes here?
 # import pandas, will save cafe updates to a file, read file, .hist() results
+
+    def record_history(self, daily_result: dict, filepath: str = "game_history.json"):
+        """Appends a day's results dictionary and saves the history to JSON."""
+        self.history.append(daily_result)
+        with open(filepath, "w") as file_connection:
+            json.dump(self.history, file_connection, indent=4)
