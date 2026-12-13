@@ -5,7 +5,7 @@ import json
 import pandas as pd
 from drinks_class import Drink
 from cafe_status import CafeStatus
-from game_data import DailyModifiers, daily_events
+
 
 from game_data import (DailyModifiers, daily_events, STARTING_MONEY, TOTAL_DAYS, STARTING_REPUTATION, STARTING_EMPLOYEES, BASE_PASSERBY, BUY_RATE, CUSTOMERS_PER_EMPLOYEE, EMPLOYEE_COST)
 
