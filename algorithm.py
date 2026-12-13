@@ -74,12 +74,12 @@ def get_modifiers(event):
     event.apply_modifiers(mods)
     return mods
 
-def calculate_customers(reputation, event):
+def calculate_customers(reputation, mods):
     """Calculates the estimated number of customers based on reputation and daily events."""
 
-    base_rate = BASE_PASSERBY * BUY_RATE
-    # i think i need to delete the dict. is it x.x.x?? to get the part of another thing
-    base_rate = base_rate * event["TRAFFIC"]
+    base_rate = BASE_PASSERBY * BUY_RATE * mods.traffic
+    # Ok i made cacluate customers be effected by the daily events -Daniel
+
     if reputation >= 0 and reputation < 1:
         estimated_customers = base_rate - 20
     elif reputation < 2.0 and reputation >= 1.0:
