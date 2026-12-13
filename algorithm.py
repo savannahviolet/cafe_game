@@ -1,10 +1,10 @@
 # stuff needed
 # pandas?
 # sorting days by profit and would return scores, so key functions most likely.
-
+import json
 import pandas as pd
 from drinks_class import Drink
-from cafe_status import CafeStatus, build_menu
+from cafe_status import CafeStatus
 from game_data import DailyModifiers, daily_events
 # adding all menu info from the game data
 # does it matter to change the name? i'll do it to be safe
@@ -25,11 +25,7 @@ from game_data import DailyModifiers, daily_events
         #  4: {"NAME": "Hot Day", "TRAFFIC": 1.0, "HOT": 0.5, "COLD": 1.5},  # more hot drinks = good
          # 5: {"NAME": "Exam Day", "TRAFFIC": 1.5, "HOT": 1.0, "COLD": 1.0}} #more employees for more customers = good
 
-STARTING_MONEY = 300.0
-# TARTGET_MONEY = 1000.0 not sure we are using this?
-TOTAL_DAYS = 5 
-STARTING_REPUTATION = 2.5
-STARTING_EMPLOYEES = 1
+from game_data import (DailyModifiers, daily_events, STARTING_MONEY, TOTAL_DAYS, STARTING_REPUTATION, STARTING_EMPLOYEES, BASE_PASSERBY, BUY_RATE, CUSTOMERS_PER_EMPLOYEE, EMPLOYEE_COST)
 
 # i'm not sure if i need to do this or someone else does, but user's cafe needs to be created
 # and maybe build menu?
