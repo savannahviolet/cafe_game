@@ -63,6 +63,16 @@ BUY_RATE = 0.6 # 60% of passerbys want a drink at all. increasing reputation can
 CUSTOMERS_PER_EMPLOYEE = 60 # how many customers can one employee serve per day
 EMPLOYEE_COST = 60 # how much to get aditional employees (or we can make it cost per day)
 
+# build events into algorithm file
+def pick_event(day):
+    """ the event for a givin day"""
+    return daily_events[(day - 1) % len(daily_events)] 
+
+def get_modifiers(event):
+    """ Add DailyEvent to daily modifiers"""
+    mods = DailyModifiers()
+    event.apply_modifiers(mods)
+    return mods
 
 def calculate_customers(reputation, event):
     """Calculates the estimated number of customers based on reputation and daily events."""
