@@ -6,10 +6,10 @@ from cafe_status import CafeStatus
 # Core settings
 # we can change these if we want
 STARTING_MONEY = 300.0
-TARTGET_MONEY = 1000.0
+TARGET_MONEY = 1000.0
 TOTAL_DAYS = 5 
-STARTING_REPUTATAION = 2.5
-STARTING_EMPOYEES = 1
+STARTING_REPUTATION = 2.5
+STARTING_EMPLOYEES = 1
 
 # Demand operations
 # things I belive are important when judging appeal of products for algorithm.py
