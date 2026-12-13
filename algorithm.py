@@ -18,11 +18,11 @@ _MENU = {
 # did we write down all the events? if so i can just come up with some 
 # numbers as day. use dict each piece of info i think needs to be another dictionary
 # name, traffic, amount/proportion of each item sold
-EVENTS = {1: {"NAME": "Normal Day", "TRAFFIC": 1.0, "HOT": 1.0, "COLD": 1.0}, 
-          2: {"NAME": "Cold Day", "TRAFFIC": 1.0, "HOT": 1.5, "COLD": 0.5}, #more hot drinks = good
-          3: {"NAME": "Normal Day", "TRAFFIC": 1.0, "HOT": 1.0, "COLD": 1.0}, #more employees for more customers = good
-          4: {"NAME": "Hot Day", "TRAFFIC": 1.0, "HOT": 0.5, "COLD": 1.5},  # more hot drinks = good
-          5: {"NAME": "Exam Day", "TRAFFIC": 1.5, "HOT": 1.0, "COLD": 1.0}} #more employees for more customers = good
+# EVENTS = {1: {"NAME": "Normal Day", "TRAFFIC": 1.0, "HOT": 1.0, "COLD": 1.0}, 
+         # 2: {"NAME": "Cold Day", "TRAFFIC": 1.0, "HOT": 1.5, "COLD": 0.5}, #more hot drinks = good
+         # 3: {"NAME": "Normal Day", "TRAFFIC": 1.0, "HOT": 1.0, "COLD": 1.0}, #more employees for more customers = good
+        #  4: {"NAME": "Hot Day", "TRAFFIC": 1.0, "HOT": 0.5, "COLD": 1.5},  # more hot drinks = good
+         # 5: {"NAME": "Exam Day", "TRAFFIC": 1.5, "HOT": 1.0, "COLD": 1.0}} #more employees for more customers = good
 
 STARTING_MONEY = 300.0
 # TARTGET_MONEY = 1000.0 not sure we are using this?
