@@ -1,5 +1,5 @@
 class Drink:
-    def __init__(self, name:str, price:float, temperature, times_sold:int, item_cost, price_range, appeal, stock:int = 0):
+    def __init__(self, name:str, price:float, temperature, item_cost, price_range, appeal, times_sold:int = 0, stock:int = 0):
         self._name = name   # Important and something that we don't want to be changed.
         self.price = price 
         self.temperature = temperature
