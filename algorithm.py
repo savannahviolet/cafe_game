@@ -78,21 +78,19 @@ def calculate_customers(reputation, mods):
     """Calculates the estimated number of customers based on reputation and daily events."""
 
     base_rate = BASE_PASSERBY * BUY_RATE * mods.traffic
-    # Ok i made cacluate customers be effected by the daily events -Daniel
+    # Ok i made cacluate customers be effected by the daily events and fixed it up a bit -Daniel
 
-    if reputation >= 0 and reputation < 1:
-        estimated_customers = base_rate - 20
-    elif reputation < 2.0 and reputation >= 1.0:
-        estimated_customers = base_rate - 10
-    elif reputation >= 2.0 and reputation < 3.0:
-        estimated_customers = base_rate
-    elif reputation < 4.0 and reputation >= 3.0:
-        estimated_customers = base_rate + 10
-    elif reputation <= 5.0 and reputation >= 4.0:
-        estimated_customers = base_rate + 20
+    if reputation < 1.0:
+        adjustement = -20
+    elif reputation < 2.0:
+        adjustement = -10
+    elif reputation < 3.0:
+        adjustement = 0
+    elif reputation < 4.0:
+        adjustement = 10
     else:
-        raise ValueError
-    return estimated_customers
+        adjustement = 20
+    return int(base_rate + adjustement) # i changed the way the if staments works and the tests should not pass
 # workflow
 # calculate demand based on event 
 # calculate reputation based on demand reach
