@@ -6,44 +6,9 @@ import pandas as pd
 from drinks_class import Drink
 from cafe_status import CafeStatus
 from game_data import DailyModifiers, daily_events
-# adding all menu info from the game data
-# does it matter to change the name? i'll do it to be safe
-# _MENU = {
-    # "Latte": (1.20, (3.50, 5.00), "hot", 0.35),
-    # "Espresso": (0.80, (2.00, 3.50), "hot", 0.25),
-   # "Ice Coffee": (1.00, (3.00, 4.50), "cold", 0.25),
-   # "Smoothie" : (1.80, (4.50, 6.50), "cold", 0.15)
-# }
-
-
-# did we write down all the events? if so i can just come up with some 
-# numbers as day. use dict each piece of info i think needs to be another dictionary
-# name, traffic, amount/proportion of each item sold
-# EVENTS = {1: {"NAME": "Normal Day", "TRAFFIC": 1.0, "HOT": 1.0, "COLD": 1.0}, 
-         # 2: {"NAME": "Cold Day", "TRAFFIC": 1.0, "HOT": 1.5, "COLD": 0.5}, #more hot drinks = good
-         # 3: {"NAME": "Normal Day", "TRAFFIC": 1.0, "HOT": 1.0, "COLD": 1.0}, #more employees for more customers = good
-        #  4: {"NAME": "Hot Day", "TRAFFIC": 1.0, "HOT": 0.5, "COLD": 1.5},  # more hot drinks = good
-         # 5: {"NAME": "Exam Day", "TRAFFIC": 1.5, "HOT": 1.0, "COLD": 1.0}} #more employees for more customers = good
 
 from game_data import (DailyModifiers, daily_events, STARTING_MONEY, TOTAL_DAYS, STARTING_REPUTATION, STARTING_EMPLOYEES, BASE_PASSERBY, BUY_RATE, CUSTOMERS_PER_EMPLOYEE, EMPLOYEE_COST)
 
-# i'm not sure if i need to do this or someone else does, but user's cafe needs to be created
-# and maybe build menu?
-# we need the starting recommended amount for the user
-# how do we have the user choose the proce?
-# change build menu
-
-# def build_menu():
-    # drinks = []
-    # for item in _MENU:
-        # cost, price_range, temperature, appeal = _MENU[item]
-       # low_price, high_price = price_range 
-       # given_price = (low_price + high_price) / 2
-       # drink = Drink(item, given_price, temperature, cost, price_range, appeal) ### Got rid of the "0, 0" that represented the 'times_sold' and 'quantity' Drink 
-                                                                                 ### class parameters ('quantity' was removed, and 'times_sold' was given a default 
-                                                                                 ### value of '0' to make it easier for Drink instantiation). - Cristian
-      #  drinks.append(drink)
-   # return drinks
         
 def create_cafe(filepath: str = "inventory.json"):    
     cafe = CafeStatus(STARTING_MONEY, employees= STARTING_EMPLOYEES, reputation= STARTING_REPUTATION)
@@ -176,15 +141,10 @@ def simulate_round(cafe, event, stock_orders, prices, employees, mods):
     if employees < 1:
         raise ValueError("You need at least one employee.")
     employee_cost2 = employees * EMPLOYEE_COST
-    # putting a 2 just to ensure that py doesnt treat both as the same value
-    
-    # should i put toal expenses here? 
-    # check parameters for whole project
     total_expenses = chosen_costs + employee_cost2
     
     if total_expenses > cafe.money:
         raise ValueError("Your cafe does not have enough money. \n")
-    # i realize i need to make messages...oops
     # add the puchased stock to inventory, amount is current stock plus purchased
     for item in cafe.inventory:
         drink = cafe.inventory[item]
@@ -192,7 +152,6 @@ def simulate_round(cafe, event, stock_orders, prices, employees, mods):
     # now need to have stock modifiers 
         drink.stock = int(drink.stock * mods.stock)
         
-    # how do i make sure the number of employees updates?
     cafe.employees = employees
         
     # use calculate customers function 
@@ -227,17 +186,6 @@ def simulate_round(cafe, event, stock_orders, prices, employees, mods):
     cafe.money = cafe.money + profit
     calculate_reputation(cafe, drink_demand, sales)
     
-    # we will put goal earnings here for now
-   # cost, price_range, temperature, appeal = _MENU[name]
-    # low_price, high_price = price_range
-    
-    
-  #  goal_earnings = (low_price + high_price ) / 2
-    
-   # if event["NAME"] == "School Fair" or event["NAME"] == "Exam Day":        
-       # goal_earnings = goal_earnings * 80
-  #  else:
-       # goal_earnings = goal_earnings * 60
     
     daily_result = {"Customers": customers, # Fix formatting here to make it look cleaner - Cristian
                     "Demand": drink_demand, 
@@ -250,25 +198,18 @@ def simulate_round(cafe, event, stock_orders, prices, employees, mods):
         
     return daily_result ### This variable is important with relation to the 'cafe_status.py' file's 'record_history' method when we want to start to visualize the daily stats.
 
-# need to get the decisions from the rival cafe
-def get_rival_results(rival_cafe, event):
+def get_rival_results(rival_cafe, event, mods):
     rival_prices = {}
     
     for item, drink in rival_cafe.inventory.items():
         low_price, high_price = drink.price_range
         
-        rival_prices[item] = (low_price + high_price) / 2
-        # not sure if i should do more to make it more likely that the other cafe loses
-        
-        # i think we should make both have 60
+        rival_prices[item] = (low_price + high_price) / 2        
         if event["NAME"] == "Rainstorm":
             rival_stock = {"Latte": 30, "Espresso": 25, "Ice Coffee": 5, "Smoothie": 10}
         elif event["NAME"] == "Block Party!": 
             rival_stock = {"Latte": 25, "Espresso": 20, "Ice Coffee": 25, "Smoothie": 10}
             
-        # how should i do exam day?
-        # i think based on the calculations for normal event, total is 80
-        # i think that's all that changed
         else:
             rival_stock = {"Latte": 20, "Espresso": 15, "Ice Coffee": 15, "Smoothie": 10}
             
@@ -277,22 +218,9 @@ def get_rival_results(rival_cafe, event):
             rival_employees = 2
         else:
             rival_employees = 1
+            # thinking of how rep should be changes
             
         return rival_stock, rival_prices, rival_employees
-# employees
-
-# rep (?)
-        # if rep is 4.0 at our cafe, -0.4 at rival? if rep is 5.0, -1.0
-        # if our cafe's earnings are past a goal/threshold, loss in earnings for opposing cafe
-        # goal earnings for each day have to be calculated based on mean price of the drinks.
-        # ill figure that out 
-        # placed on line 224 !!!!!!!!!!!!
-        # goal_earnings = (low_price + high_price ) / 2
-        
-       #  if event["NAME"] == "School Fair" or event["NAME"] == "Exam Day":        
-            # goal_earnings = goal_earnings * 80
-        # else:
-            # goal_earnings = goal_earnings * 60
         
         
         
@@ -306,12 +234,11 @@ def compare_day(player_results, rival_results):
         return "Rival is winning"
     else:
         return "Tie; neither is winning"
-# realized punctuation and caps have errors. check in next run through ### Resolved (good catch) - Cristian 
 
 def record_day(day, event, player_results, rival_results): ### Adjusted formating so that it is easier to read. - Cristian
     daily_result = compare_day(player_results, rival_results)
     results = {"Day": day, 
-               "Event": event["NAME"], 
+               "Event": event.name, 
                "Player's profit": player_results["Profit"], 
                "Rival's profit": rival_results["Profit"], 
                "Player's reputation": player_results["Reputation"],
@@ -322,26 +249,8 @@ def record_day(day, event, player_results, rival_results): ### Adjusted formatin
                "Rival's customers": rival_results["Customers"], 
                "Results": daily_result}
     return results 
-    # why is it saying that its not defined
-    # day event profit rep money customers result
 
 
-def game_win(reputation, earnings, other_reputation, other_earnings):
-    if reputation > other_reputation and earnings > other_earnings:
-        pass
-    
-
-def game_over(reputation, earnings, other_reputation, other_earnings, cafe):
-    if reputation == 0 or cafe.money <= 0:
-        return "The game has been lost, and your reputation is zero. Would you like to try again?"
-    # potential input and then re-loop
-   # elif reputation < other_reputation and earnings < other_earnings:
-        # pass
-    # else:
-        # return game_win(reputation, earnings)
-        # or maybe other way arounf??
-# i think i need the different cafes defined in main. ill have nenuki do that !!!!!!!
-# profit counts one day, money counts total
 def determine_winner(player_cafe, rival_cafe):
     if (player_cafe.money > rival_cafe.money and 
             player_cafe.reputation > rival_cafe.reputation):
@@ -352,24 +261,8 @@ def determine_winner(player_cafe, rival_cafe):
     else:
         return "Tie; neither cafe wins"
 
-# def result_table(history):
-# look up how to make histogram
-# df.hist?
-   # table = df.hist 
-# i think i need to write the results to the JSON, and then read the JSON again? or should another person do that?
-# could be under cafe status?
 
-# send to csv ?
 def write_results (results):
     with open("cafe_results.json", "w") as r_file:
-        r_file.write(results)
-# slides say nothing about how to write to a csv
-# i think i would then write each final result to the csv?
-# would it be results[header/item]
-# do i do one big or all separated?
-# all separated to be safe for nowzzz
-    # do i need this  df = pd.DataFrame([results])
-# if im doing each dsy, do i need to write by day????
-# so confused
-# i think i have to do the first part at the beginning and write by day
-# i know i need headers, so i think i write by each header
+        json.dump(results, r_file)
+# need this all to be looped
