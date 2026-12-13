@@ -154,7 +154,7 @@ def calculate_reputation(cafe, demands, sales):
     
 
 # now use all of this to simulate a day
-def simulate_round(cafe, other_reputation, event, stock_orders, prices, employees):
+def simulate_round(cafe, event, stock_orders, prices, employees, mods):
     # should chosen costs be out the whole time?
     # the chosen cost va;ue shpuld probs be out
     chosen_costs = 0
@@ -189,17 +189,22 @@ def simulate_round(cafe, other_reputation, event, stock_orders, prices, employee
     for item in cafe.inventory:
         drink = cafe.inventory[item]
         drink.stock = drink.stock + stock_orders[item]
+    # now need to have stock modifiers 
+        drink.stock = int(drink.stock * mods.stock)
         
     # how do i make sure the number of employees updates?
     cafe.employees = employees
         
     # use calculate customers function 
-    customers = calculate_customers(cafe.reputation, event)
+    customers = calculate_customers(cafe.reputation, mods)
+    # forgot to createa customer limit...
+    # 60 customers per employee
+    customers = min(customers, employees * CUSTOMERS_PER_EMPLOYEE)
     drink_demand = {}
     for item in cafe.inventory:
         drink = cafe.inventory[item]
         
-        demand = calculate_demand(drink, event, customers)
+        demand = calculate_demand(drink, mods, customers)
         # use the same value 
         drink_demand[item] = demand ### This needs to be flipped around because you're creating an entirely new dictionary and trying to read a non-existent 
                                     ### key 'item' in that new dictionary that you're storing in "demand". When flipped, the demand is added to the value 
