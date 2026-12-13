@@ -1,7 +1,8 @@
-
+import json
+from drinks_class import Drink
 
 class CafeStatus:
-    def __init__(self, money:float, inventory:list, employees:int = 0, reputation:float = 2.5): # Changes baseline default reputation from 0.1 to 2.5 to match 
+    def __init__(self, money:float, inventory:list = None, employees:int = 0, reputation:float = 2.5): # Changes baseline default reputation from 0.1 to 2.5 to match 
                                                                                                 # STARTING REPUTATION variables.
         self.money = money
         self._reputation = reputation
