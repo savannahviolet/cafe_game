@@ -241,7 +241,7 @@ def simulate_round(cafe, other_reputation, event, stock_orders, prices, employee
                     "Money": cafe.money, 
                     "Reputation": cafe.reputation}
         
-    return daily_result 
+    return daily_result ### This variable is important with relation to the 'cafe_status.py' file's 'record_history' method when we want to start to visualize the daily stats.
 
 # need to get the decisions from the rival cafe
 def get_rival_results(event):
