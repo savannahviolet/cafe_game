@@ -261,20 +261,19 @@ def get_rival_results(rival_cafe, event):
         # not sure if i should do more to make it more likely that the other cafe loses
         
         # i think we should make both have 60
-        if event["NAME"] == "Cold Day":
+        if event["NAME"] == "Rainstorm":
             rival_stock = {"Latte": 30, "Espresso": 25, "Ice Coffee": 5, "Smoothie": 10}
-        elif event["NAME"] == "Hot Day": 
-            rival_stock = {"Latte": 5, "Espresso": 10, "Ice Coffee": 30, "Smoothie": 25}
+        elif event["NAME"] == "Block Party!": 
+            rival_stock = {"Latte": 25, "Espresso": 20, "Ice Coffee": 25, "Smoothie": 10}
             
         # how should i do exam day?
         # i think based on the calculations for normal event, total is 80
-        elif event["NAME"] == "School Fair" or event["NAME"] == "Exam Day":
-            rival_stock = {"Latte": 25, "Espresso": 20, "Ice Coffee": 25, "Smoothie": 10}
+        # i think that's all that changed
         else:
             rival_stock = {"Latte": 20, "Espresso": 15, "Ice Coffee": 15, "Smoothie": 10}
             
         # traffic 
-        if event["TRAFFIC"] >= 1.5:
+        if event.name == "Block Party!":
             rival_employees = 2
         else:
             rival_employees = 1
