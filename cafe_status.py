@@ -1,12 +1,17 @@
 
 
 class CafeStatus:
-    def __init__(self, money:float, inventory:list, employees:int = 0, reputation:float = 0.1):
+    def __init__(self, money:float, inventory:list, employees:int = 0, reputation:float = 2.5): # Changes baseline default reputation from 0.1 to 2.5 to match 
+                                                                                                # STARTING REPUTATION variables.
         self.money = money
         self._reputation = reputation
         self.employees = employees
-        self.inventory = {drink.name: drink for drink in inventory} # Uses 'drink' as an iterator to go 
-                                                                    # through the inventory of 'Drink' objects.
+        if inventory is not None:
+            self.inventory = {drink.name: drink for drink in inventory} # Uses 'drink' as an iterator to go 
+                                                                        # through the inventory of 'Drink' objects.
+        else:
+            self.inventory = {}
+            
     @property
     def reputation(self):
         return self._reputation
@@ -15,12 +20,34 @@ class CafeStatus:
     def reputation(self, value):
         if isinstance(value, bool) or not isinstance(value, (int, float)):
             raise TypeError("Value must be either an integer or a float.")
-        elif 5.0 >= value >= 0.1:
+        elif 5.0 >= value >= 0.0: # changed this to 0.0 instead of 0.1 as a floor so Savannah's code works
             self._reputation = round(float(value), 1)
         elif value > 5.0:
             self._reputation = 5.0
         else:
             raise ValueError("Reputation level must be greater than or equal to 0.1")
-    
+
+    def load_inventory(self, filepath: str):
+        """Loads drinks from a JSON file and populates the Cafe's inventory (self.inventory)"""
+        with open(filepath, "r") as file_connection:
+            menu_data = json.load(file_connection)
+
+        for name, details in menu_data.items(): # iterates through the dictionary of dictionaries that holds all the 'menu_data' and instantiates all the 
+            low_price, high_price = details["price_range"]
+            default_price = round((low_price + high_price) / 2, 2)
+
+            drink = Drink(
+                name=name,
+                price=details.get("price", default_price),
+                temperature=details["temperature"],
+                item_cost=details["item_cost"],
+                price_range=tuple(details["price_range"]),
+                appeal=details["appeal"],
+                times_sold=details.get("times_sold", 0),
+                stock=details.get("stock", 0)
+            )
+            self.inventory[name] = drink 
+
+
     # histogram goes here?
 # import pandas, will save cafe updates to a file, read file, .hist() results
