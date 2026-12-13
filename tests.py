@@ -4,6 +4,11 @@
 # testing daily events from game_data.py
 from game_data import daily_events, DailyModifiers
 
+from algorithm import create_cafe
+
+from algorithm import calculate_customers, EVENTS
+
+
 def check_dailyevents():
 
     for event in daily_events:
@@ -24,3 +29,26 @@ def check_dailyevents():
 
 if __name__ == "__main__":
     check_dailyevents()
+
+def test_create_cafe():
+
+    cafe = create_cafe()
+
+    assert cafe.money == 300.0
+    assert cafe.employees == 1
+    assert cafe.reputation == 2.5
+    assert len(cafe.inventory) == 4 
+
+    print("create cafe passed")
+
+def test_calculate_customers():
+    customers = calculate_customers(2.5, EVENTS[1])
+
+    assert customers == 54 
+
+    print("calculate customers passed")
+
+
+
+
+
