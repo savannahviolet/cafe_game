@@ -142,9 +142,9 @@ def calculate_reputation(cafe, demands, sales):
             elif total_sold - total_demand < 0:
                 change_in_rep -= 0.3
     # must keep reputation between 0 and 5
-    if reputation < 0:
+    if reputation <= 0:
         # might make a game_over for this earlier on
-        raise ValueError
+        reputation = 0.1
     elif reputation > 5:
         reputation = 5      
     new_reputation = cafe.reputation + change_in_rep
