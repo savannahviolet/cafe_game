@@ -118,9 +118,13 @@ class ReputationEvent(DailyEvent): # event that effects reputation
     def apply_modifiers(self, mods: DailyModifiers):
         mods.reputation += self.reputation
 
+class NormaldayEvent(DailyEvent): # nothing happens
+    def apply_modifiers(self, mods: DailyModifiers):
+        pass
 
     
 daily_events = [
+    NormaldayEvent("Normal Day", "wow today is so normal isn't it?"),
     InventoryEvent("Supply Shortage", "Oh no!! Your suppliers latest shipment got robed, only a part of your stock arived", stock=0.7),
     TrafficEvent("Block Party!", "The block party brings huge crowds past your cafe!", hot=1.0, cold=1.0, traffic=1.5),
     WeatherEvent("Rainstorm", "Heavy rain keeps people indoors, but people seem to be seeking some warm drinks", cold=0.8, hot=1.2, traffic=0.7),
