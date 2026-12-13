@@ -12,7 +12,7 @@ class CafeStatus:
                                                                         # through the inventory of 'Drink' objects.
         else:
             self.inventory = {}
-            
+    
     @property
     def reputation(self):
         return self._reputation
@@ -26,7 +26,7 @@ class CafeStatus:
         elif value > 5.0:
             self._reputation = 5.0
         else:
-            raise ValueError("Reputation level must be greater than or equal to 0.1")
+            self._reputation = 0.0
 
     def load_inventory(self, filepath: str):
         """Loads drinks from a JSON file and populates the Cafe's inventory (self.inventory)"""
