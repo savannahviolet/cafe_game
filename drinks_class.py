@@ -5,7 +5,7 @@ class Drink:
         self.temperature = temperature
         self._stock = stock
         self.times_sold = times_sold
-        self.item_cost = item_cost # cost of item to purchases
+        self.item_cost = item_cost # cost of item to purchase for adding inventory.
         self.price_range = price_range
         self.appeal = appeal
         
