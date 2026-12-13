@@ -4,16 +4,16 @@
 
 import pandas as pd
 from drinks_class import Drink
-from cafe_status import CafeStatus
+from cafe_status import CafeStatus, build_menu
 from game_data import DailyModifiers, daily_events
 # adding all menu info from the game data
 # does it matter to change the name? i'll do it to be safe
-_MENU = {
-    "Latte": (1.20, (3.50, 5.00), "hot", 0.35),
-    "Espresso": (0.80, (2.00, 3.50), "hot", 0.25),
-    "Ice Coffee": (1.00, (3.00, 4.50), "cold", 0.25),
-    "Smoothie" : (1.80, (4.50, 6.50), "cold", 0.15)
-}
+# _MENU = {
+    # "Latte": (1.20, (3.50, 5.00), "hot", 0.35),
+    # "Espresso": (0.80, (2.00, 3.50), "hot", 0.25),
+   # "Ice Coffee": (1.00, (3.00, 4.50), "cold", 0.25),
+   # "Smoothie" : (1.80, (4.50, 6.50), "cold", 0.15)
+# }
 
 
 # did we write down all the events? if so i can just come up with some 
@@ -35,22 +35,23 @@ STARTING_EMPLOYEES = 1
 # and maybe build menu?
 # we need the starting recommended amount for the user
 # how do we have the user choose the proce?
-def build_menu():
-    drinks = []
-    for item in _MENU:
-        cost, price_range, temperature, appeal = _MENU[item]
-        low_price, high_price = price_range 
-        given_price = (low_price + high_price) / 2
-        drink = Drink(item, given_price, temperature, cost, price_range, appeal) ### Got rid of the "0, 0" that represented the 'times_sold' and 'quantity' Drink 
+# change build menu
+
+# def build_menu():
+    # drinks = []
+    # for item in _MENU:
+        # cost, price_range, temperature, appeal = _MENU[item]
+       # low_price, high_price = price_range 
+       # given_price = (low_price + high_price) / 2
+       # drink = Drink(item, given_price, temperature, cost, price_range, appeal) ### Got rid of the "0, 0" that represented the 'times_sold' and 'quantity' Drink 
                                                                                  ### class parameters ('quantity' was removed, and 'times_sold' was given a default 
                                                                                  ### value of '0' to make it easier for Drink instantiation). - Cristian
-        drinks.append(drink)
-    return drinks
+      #  drinks.append(drink)
+   # return drinks
         
-def create_cafe():
-    drink_list = build_menu()
-    
-    cafe = CafeStatus(STARTING_MONEY, drink_list, STARTING_EMPLOYEES, STARTING_REPUTATION)
+def create_cafe(filepath: str = "inventory.json"):    
+    cafe = CafeStatus(STARTING_MONEY, employees= STARTING_EMPLOYEES, reputation= STARTING_REPUTATION)
+    cafe.load_inventory(filepath)
     return cafe 
 
 
