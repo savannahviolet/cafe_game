@@ -254,12 +254,11 @@ def simulate_round(cafe, other_reputation, event, stock_orders, prices, employee
     return daily_result ### This variable is important with relation to the 'cafe_status.py' file's 'record_history' method when we want to start to visualize the daily stats.
 
 # need to get the decisions from the rival cafe
-def get_rival_results(event):
+def get_rival_results(rival_cafe, event):
     rival_prices = {}
     
-    for item in _MENU:
-        cost, price_range, temperature, appeal = _MENU[item]
-        low_price, high_price = price_range
+    for item, drink in rival_cafe.inventory.items():
+        low_price, high_price = drink.price_range
         
         rival_prices[item] = (low_price + high_price) / 2
         # not sure if i should do more to make it more likely that the other cafe loses
