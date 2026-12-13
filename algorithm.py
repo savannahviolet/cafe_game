@@ -99,15 +99,15 @@ def calculate_customers(reputation, mods):
 # calculate the other cafe's earnings and rep based on player's cafe
 # do i need to capitalize each event?? like the word?
 # plan on making for event in EVENTS loop at end, so this is run as a loop through each day
-def calculate_demand(drink, event, estimated_customers):
+def calculate_demand(drink, mods, estimated_customers):
     """Calculate how many customers want a specific type of drink."""    # undo tuples with commas
     demand = estimated_customers * drink.appeal
     # normal day, hot, cold, exam day
     # bcs its in a loop and event is chosen, each val changes. no different things for each day i think
     if drink.temperature == "hot":
-        demand = demand * event["HOT"]
+        demand = demand * mods.hot
     else:
-        demand = demand * event["COLD"]
+        demand = demand * mods.cold
     # i need to adjist demand based on the selling price
     low_price, high_price = drink.price_range
     if drink.price < round(low_price): # does this let you round the number value
@@ -147,11 +147,7 @@ def calculate_reputation(cafe, demands, sales):
             elif total_sold - total_demand < 0:
                 change_in_rep -= 0.3
     # must keep reputation between 0 and 5
-    if reputation <= 0:
-        # might make a game_over for this earlier on
-        reputation = 0.1
-    elif reputation > 5:
-        reputation = 5      
+   # found out it was already instantiated 
     new_reputation = cafe.reputation + change_in_rep
     cafe.reputation = new_reputation
     return new_reputation
