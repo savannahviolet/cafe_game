@@ -40,7 +40,9 @@ def build_menu():
         cost, price_range, temperature, appeal = _MENU[item]
         low_price, high_price = price_range 
         given_price = (low_price + high_price) / 2
-        drink = Drink(item, given_price, temperature, 0, 0, cost, price_range, appeal)
+        drink = Drink(item, given_price, temperature, cost, price_range, appeal) ### Got rid of the "0, 0" that represented the 'times_sold' and 'quantity' Drink 
+                                                                                 ### class parameters ('quantity' was removed, and 'times_sold' was given a default 
+                                                                                 ### value of '0' to make it easier for Drink instantiation). - Cristian
         drinks.append(drink)
     return drinks
         
