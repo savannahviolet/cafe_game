@@ -5,6 +5,7 @@
 import pandas as pd
 from drinks_class import Drink
 from cafe_status import CafeStatus
+from game_data import DailyModifiers, daily_events
 # adding all menu info from the game data
 # does it matter to change the name? i'll do it to be safe
 _MENU = {
