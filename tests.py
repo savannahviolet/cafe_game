@@ -12,6 +12,8 @@ from drinks_class import Drink
 
 from algorithm import compare_day
 
+from algorithm import pick_event
+
 
 def check_dailyevents():
 
@@ -43,6 +45,14 @@ def test_create_cafe():
     assert len(cafe.inventory) == 4 
 
     print("create_cafe passed")
+
+def test_pick_event():
+    assert pick_event(1) == daily_events[0]
+    assert pick_event(2) == daily_events[1]
+    assert pick_event(len(daily_events)+1) == daily_events[0]
+
+    print("pick_event passed")
+
 
 def test_calculate_customers():
     assert calculate_customers(2.5, DailyModifiers()) == 90
@@ -81,6 +91,7 @@ def test_calculate_demand():
 if __name__ == "__main__":
     check_dailyevents()
     test_create_cafe()
+    test_pick_event()
     test_calculate_customers()
     test_compare_day()
 
