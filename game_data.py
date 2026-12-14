@@ -20,23 +20,7 @@ BUY_RATE = 0.6 # 60% of passerbys want a drink at all. increasing reputation can
 CUSTOMERS_PER_EMPLOYEE = 60 # how many customers can one employee serve per day
 EMPLOYEE_COST = 60 # how much to get aditional employees (or we can make it cost per day)
 
-# Build Menu
-# name: (cost, ideal price range, temp, *appeal share)
-_MENU = {
-    "Latte": (1.20, (3.50, 5.00), "hot", 0.35),
-    "Espresso": (0.80, (2.00, 3.50), "hot", 0.25),
-    "Ice Coffee": (1.00, (3.00, 4.50), "cold", 0.25),
-    "Smoothie" : (1.80, (4.50, 6.50), "cold", 0.15)
-}
 
-def build_menu():
-
-    drinks = []
-    for name, (item_cost, price_range, temperature, appeal) in _MENU.items():
-        price = round(sum(price_range) / 2, 2) # assuming we are doing a cost of drink to buy and price that you sell to customers
-        drinks.append(Drink(name, price, temperature, item_cost, price_range, appeal)) #  type: ignore this gives error because some of these things are not in the Drink Class 
-        
-    return drinks
 
 # appeal is fraction of interested customers that want a particular drink. appeal shares must have a sum of 1.0 
 # im thinking that we have some formula that defines appeal
