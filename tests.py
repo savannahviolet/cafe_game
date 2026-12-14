@@ -4,9 +4,11 @@
 # testing daily events from game_data.py
 from game_data import daily_events, DailyModifiers
 
-from algorithm import create_cafe
+from algorithm import calculate_customers, calculate_demand, create_cafe
 
-from algorithm import calculate_customers
+from cafe_status import CafeStatus
+
+from drinks_class import Drink
 
 from algorithm import compare_day
 
@@ -58,6 +60,23 @@ def test_compare_day():
 
     print("compare_day passed")
 
+# create test for demand
+def test_calculate_demand():
+
+    latte = Drink("Latte", 4.25, "hot", 1.20, (3.50, 5.00), 0.35) # once inventory and cafe_status is compleate replace to use them
+    mods = DailyModifiers()
+
+    assert calculate_demand(latte, mods, 90) == 31  # fair price on a normal day
+    assert calculate_demand(latte, DailyModifiers(hot=1.5), 90) == 47 # cold day boosts hot drinks
+
+    latte.price = 6.00
+    assert calculate_demand(latte, mods, 90) == 23 # above the fair range 
+
+    latte.price = 3.00
+    assert calculate_demand(latte, mods, 90) == 34 # belove the fair range
+
+    print("calculate demand passed")
+
 
 if __name__ == "__main__":
     check_dailyevents()
@@ -66,6 +85,7 @@ if __name__ == "__main__":
     test_compare_day()
 
 
+    test_calculate_demand()
 
 
 
