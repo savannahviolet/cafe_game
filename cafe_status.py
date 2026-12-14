@@ -12,7 +12,7 @@ class CafeStatus:
                                                                         # through the inventory of 'Drink' objects.
         else:
             self.inventory = {}
-            
+    
     @property
     def reputation(self):
         return self._reputation
@@ -26,7 +26,7 @@ class CafeStatus:
         elif value > 5.0:
             self._reputation = 5.0
         else:
-            raise ValueError("Reputation level must be greater than or equal to 0.1")
+            self._reputation = 0.0
 
     def load_inventory(self, filepath: str):
         """Loads drinks from a JSON file and populates the Cafe's inventory (self.inventory)"""
@@ -53,7 +53,7 @@ class CafeStatus:
     # histogram goes here?
 # import pandas, will save cafe updates to a file, read file, .hist() results
 
-    def record_history(self, daily_result: dict, filepath: str = "game_history.json"):
+    def record_history(self, daily_result: dict, filepath: str = "game_history.json"): ### Savannah's code will use this method when the Cafe's daily stats is stored inside 'daily_results'. 
         """Appends a day's results dictionary and saves the history to JSON."""
         self.history.append(daily_result)
         with open(filepath, "w") as file_connection:

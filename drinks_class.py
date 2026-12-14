@@ -28,7 +28,13 @@ class Drink:
             self._price = round(float(value), 2)
         else:
             raise ValueError("Price must be greater than $0.00 (you cannot have a drink with a negative price).")
-        
+
+    @property
+    def cost(self):
+        """Rather than changing Savannah's code where is says 'cost' instead of 'item_cost', this method will make the adjustment instead."""
+        return self.item_cost
+
+    
     @property
     def stock(self):
         return self._stock
