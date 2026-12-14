@@ -8,6 +8,8 @@ from algorithm import create_cafe
 
 from algorithm import calculate_customers
 
+from algorithm import compare_day
+
 
 def check_dailyevents():
 
@@ -38,7 +40,7 @@ def test_create_cafe():
     assert cafe.reputation == 2.5
     assert len(cafe.inventory) == 4 
 
-    print("create cafe passed")
+    print("create_cafe passed")
 
 def test_calculate_customers():
     assert calculate_customers(2.5, DailyModifiers()) == 90
@@ -46,13 +48,24 @@ def test_calculate_customers():
     assert calculate_customers(4.5, DailyModifiers()) == 110
     assert calculate_customers(0.5, DailyModifiers()) == 70
 
-    print("calculate customers passed")
+    print("calculate_customers passed")
+
+def test_compare_day():
+    player = {"Profit": 100, "Reputation": 3.5}
+    rival = {"Profit": 50, "Reputation" : 2.5}
+
+    assert compare_day(player, rival) == "Player is winning"
+
+    print("compare_day passed")
 
 
 if __name__ == "__main__":
     check_dailyevents()
     test_create_cafe()
     test_calculate_customers()
+    test_compare_day()
+
+
 
 
 
