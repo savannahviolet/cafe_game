@@ -61,7 +61,7 @@ def calculate_customers(reputation, mods):
 # workflow
 # calculate demand based on event 
 # calculate reputation based on demand reach
-# create a function to simulate the work day, ahve player choose parts and return their score
+# create a function to simulate the work day, have player choose parts and return their score
 # create a 2-bar histogram each day to compare the current cafe with opposing cafe
 # record the daily results
 # function to run all of these on a loop, so 5 rounds?
@@ -124,7 +124,12 @@ def calculate_reputation(cafe, demands, sales):
     
 
 # now use all of this to simulate a day
-def simulate_round(cafe, event, stock_orders, prices, employees, mods):
+def simulate_round(cafe, event, stock_orders, prices, employees, mods, is_player: bool = True): ### Added is_player argument so that we can use 
+                                                                                                ### this function for both the player's cafe and 
+                                                                                                ### the rival's cafe (without it, the ReputationEvent 
+                                                                                                ### will just increase both Cafe's reputations). - Cristian
+                                                                    ### NOTE: In 'main.py', when simulating the Rival Cafe's day, make 
+                                                                    ### sure to set the is_player boolean parameter to 'False'!!!
     # should chosen costs be out the whole time?
     # the chosen cost va;ue shpuld probs be out
     chosen_costs = 0
@@ -190,7 +195,10 @@ def simulate_round(cafe, event, stock_orders, prices, employees, mods):
     profit = earnings - total_expenses
     cafe.money = cafe.money + profit
     calculate_reputation(cafe, drink_demand, sales)
-    
+    if is_player:                                       ### I added this line so that the cafe's reputation is updated based on the 'ReputationEvent' modifier 
+        cafe.reputation += mods.reputation              ### that is imported from 'game_data.py'. - Cristian
+    else:
+        cafe.reputation -= mods.reputation 
     
     daily_result = {"Customers": customers, # Fix formatting here to make it look cleaner - Cristian
                     "Demand": drink_demand, 
