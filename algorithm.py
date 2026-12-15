@@ -80,13 +80,14 @@ def calculate_demand(drink, mods, estimated_customers):
         demand = demand * mods.cold
     # i need to adjist demand based on the selling price
     low_price, high_price = drink.price_range
-    if drink.price < round(low_price): # does this let you round the number value
+    if drink.price < low_price: # does this let you round the number value ### There is no need to round these values because it gets rid 
+                                                                           ### of the high_price maxmimum  and low_price minimum. - Cristian
         demand = demand * 1.1
-    elif drink.price > round(high_price):
+    elif drink.price > high_price:
         demand = demand * 0.75
-        demand = demand * 1.0
     return int(demand)  ### Force demand to be an integer so that the float math whne setting the stock later in your code doesn't cause an error 
-                        ### due to the Drink.stock setter constraint of stock needing to be an integer. - Cristian
+                        ### due to the Drink.stock setter constraint of stock needing to be an integer. Also got rid of 'demand = demand * 1' since 
+                        ### that doesn't actually do anything - Cristian
 
 
 
