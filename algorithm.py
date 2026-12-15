@@ -233,7 +233,7 @@ def get_rival_results(rival_cafe, event, mods):
             rival_employees = 1
             # thinking of how rep should be changes
             
-        return rival_stock, rival_prices, rival_employees
+    return rival_stock, rival_prices, rival_employees
         
         
         
