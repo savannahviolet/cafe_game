@@ -1,8 +1,8 @@
 # stuff needed
 # pandas?
 # sorting days by profit and would return scores, so key functions most likely.
-import json
-# import pandas as pd                   ### This import was unused. - Cristian
+# import json
+# import pandas as pd                   ### Both the import pandas and import json was unused, their need is in other files, not algorithm.py. - Cristian
 from drinks_class import Drink
 from cafe_status import CafeStatus
 
@@ -286,7 +286,9 @@ def determine_winner(player_cafe, rival_cafe):
         return "Tie; neither cafe wins"
 
 
-def write_results (results):
-    with open("cafe_results.json", "w") as r_file:
-        json.dump(results, r_file)
+# def write_results (results):                  ### There is no need for this to exists because we can just use the imported module 
+                                                ### to do CafeStatus.record_history() to save the history write it to the record 
+                                                ### file. - Cristian 
+#     with open("cafe_results.json", "w") as r_file:
+#         json.dump(results, r_file)
 # need this all to be looped
