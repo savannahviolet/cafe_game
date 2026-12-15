@@ -156,12 +156,23 @@ def simulate_round(cafe, event, stock_orders, prices, employees, mods, is_player
     if total_expenses > cafe.money:
         raise ValueError("Your cafe does not have enough money. \n")
     # add the puchased stock to inventory, amount is current stock plus purchased
-    for item in cafe.inventory:
-        drink = cafe.inventory[item]
-        drink.stock = drink.stock + stock_orders[item]
-    # now need to have stock modifiers 
-        drink.stock = int(drink.stock * mods.stock)
+
+#######################################################################
+    # for item in cafe.inventory:
+    #     drink = cafe.inventory[item]
+    #     drink.stock = drink.stock + stock_orders[item]
+    # # now need to have stock modifiers 
+    #     drink.stock = int(drink.stock * mods.stock)               ### This doesn't use the restock method and actually gets rid of all the 
+                                                                    ### stock that is left over from the previous day; I commented it out 
+                                                                    ### and replaced it with a loop that uses the restock method that adds 
+                                                                    ### to the current stock rather than replace it. - Cristian 
+    
+    for item, drink in cafe.inventory.items():
+        delivered_stock = int(stock_orders[item] * mods.stock)
+        drink.restock(delivered_stock)
+#######################################################################
         
+
     cafe.employees = employees
         
     # use calculate customers function 
