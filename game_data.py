@@ -107,7 +107,7 @@ class NormaldayEvent(DailyEvent): # nothing happens
     
 daily_events = [
     NormaldayEvent("Normal Day", "wow today is so normal isn't it?"),
-    InventoryEvent("Supply Shortage", "Oh no!! Your suppliers latest shipment got robbed, only a part of your stock arived", stock=0.7),
+    InventoryEvent("Supply Shortage", "Oh no!! Your suppliers latest shipment got robbed, only a part of your stock arrived", stock=0.7),
     TrafficEvent("Block Party!", "The block party brings huge crowds past your cafe!", hot=1.0, cold=1.0, traffic=1.5),
     WeatherEvent("Rainstorm", "Heavy rain keeps people indoors, but people seem to be seeking some warm drinks", cold=0.8, hot=1.2, traffic=0.7),
     ReputationEvent("Owner Canceled?", "A post on social media is canceling the owner of the rival cafe. I guess this is good for you...", reputation=0.3)
