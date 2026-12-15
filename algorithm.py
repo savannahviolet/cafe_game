@@ -2,7 +2,7 @@
 # pandas?
 # sorting days by profit and would return scores, so key functions most likely.
 import json
-import pandas as pd
+# import pandas as pd                   ### This import was unused. - Cristian
 from drinks_class import Drink
 from cafe_status import CafeStatus
 
