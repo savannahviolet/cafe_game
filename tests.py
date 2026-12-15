@@ -16,6 +16,8 @@ from algorithm import pick_event
 
 from algorithm import record_day
 
+from algorithm import determine_winner
+
 
 def check_dailyevents():
 
@@ -108,6 +110,15 @@ def test_calculate_demand():
 
     print("calculate demand passed")
 
+def test_determine_winner():
+    player_cafe = CafeStatus(money = 1200, reputation = 4.5)
+    rival_cafe = CafeStatus(money = 100, reputation = 4.0)
+
+    result = determine_winner(player_cafe, rival_cafe)
+    assert result == "The player's cafe has won!"
+
+    print("determine_winner passed")
+
 
 if __name__ == "__main__":
     check_dailyevents()
@@ -116,8 +127,8 @@ if __name__ == "__main__":
     test_calculate_customers()
     test_compare_day()
     test_record_day()
-
     test_calculate_demand()
+    test_determine_winner()
 
 
 
