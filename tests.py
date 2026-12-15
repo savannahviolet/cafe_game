@@ -22,6 +22,8 @@ from algorithm import write_results
 
 from algorithm import json
 
+from algorithm import calculate_reputation 
+
 
 def check_dailyevents():
 
@@ -111,6 +113,15 @@ def test_calculate_demand():
 
     print("calculate demand passed")
 
+def test_calculate_reputation():
+    cafe = create_cafe()
+
+    result = calculate_reputation(cafe,{"Espresso": 15}, {"Espresso": 15}) 
+
+    assert round(result, 1) == 5.3 
+    print("calculate_reputation passed")
+
+
 def test_determine_winner():
     player_cafe = CafeStatus(money = 1200, reputation = 4.5)
     rival_cafe = CafeStatus(money = 100, reputation = 4.0)
@@ -133,9 +144,9 @@ def test_write_results():
 
     write_results(sample_results)
     with open("cafe_results.json", "r") as r_file:
-        saved_data = json.load(r_file)
+        read_data = json.load(r_file) #reads the data from cafe_results.json
 
-    assert saved_data == sample_results 
+    assert read_data == sample_results #check if data in the file matches what was entered. 
 
     print("write_results passed")
 
@@ -149,6 +160,7 @@ if __name__ == "__main__":
     test_compare_day()
     test_record_day()
     test_calculate_demand()
+    test_calculate_reputation()
     test_determine_winner()
     test_write_results()
 
