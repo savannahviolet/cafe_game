@@ -1,4 +1,8 @@
 class Drink:
+    """Represents a Drink object with various attrbutes.    
+    Used to instantiate all the drinks in the inventory.json file and then populate the CafeStatus object's 
+    inventory attribute with Drink objects.
+    """
     def __init__(self, name:str, price:float, temperature, item_cost, price_range, appeal, times_sold:int = 0, stock:int = 0):
         self._name = name   # Important and something that we don't want to be changed.
         self.price = price 
@@ -49,7 +53,15 @@ class Drink:
             raise ValueError("Stock amount must be greater than or equal to 0 (you cannot have half of a Drink in stock or a negative amount of a Drink in stock).")        
 
     def restock(self, amount: int):
-        """Adds purchased inventory to the Drink's current 'stock' amount."""
+        """Adds purchased inventory to the Drink's current 'stock' amount.
+        
+        Args:
+            amount (int): The number of units to add to the Drink's stock.
+        Returns:
+            None
+        Side Effects:
+            Modifies the Drink's stock attribute by specified amount.
+        """
         if isinstance(amount, bool) or not isinstance(amount, int):
             raise TypeError("Restock amount must be an integer.")
         if amount < 0:
@@ -57,7 +69,17 @@ class Drink:
         self.stock += amount
 
     def sell(self, demand: int):
-        """Processes customer demand against the available stock and returns units sold."""
+        """Processes customer demand against the available stock and returns units sold.
+        
+        Args:
+            demand (int): A number that represents the desire of the customers for a particular drink.
+        Returns:
+            actual_sold (int): The number of units sold, which is equal to the smaller number between 
+            the 'demand' and the available 'stock' of the Drink.
+        Side Effects:
+            Modifies the Drink's stock attribute by the number of 'actual_sold'.
+        """
+        
         if isinstance(demand, bool) or not isinstance(demand, int):
             raise TypeError("Demand must be an integer.")
         if demand < 0:
@@ -67,15 +89,6 @@ class Drink:
         self.stock -= actual_sold         # Both this line and the next line modify the attributes for tha particular Drink
         self.times_sold += actual_sold
         return actual_sold
-
-
-
-
-
-
-
-
-
-
-
-        
+    
+    
+    
