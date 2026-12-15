@@ -1,8 +1,10 @@
+"""The purpose of this file is to create the CafeStatus class, which will be used to instantiate a Cafe object and house all the Cafe's stats inside the CafeStatus object's attributes."""
+
 import json
 from drinks_class import Drink
 
 class CafeStatus:
-    """Instantiates a Cafe object and houses all teh Cafe's stats inside the CafeStatus object's attributes."""
+    """Instantiates a Cafe object and houses all the Cafe's stats inside the CafeStatus object's attributes."""
     def __init__(self, money:float, inventory:list = None, employees:int = 0, reputation:float = 2.5): # Changes baseline default reputation from 0.1 to 2.5 to match STARTING REPUTATION variables.
         self.money = money
         self._reputation = reputation

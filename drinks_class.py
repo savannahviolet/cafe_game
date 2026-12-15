@@ -1,5 +1,7 @@
+"""The purpose of this file is to create the Drink class, which will be used to instantiate all the drinks in the inventory.json file and then populate the CafeStatus object's inventory attribute with Drink objects."""
+
 class Drink:
-    """Represents a Drink object with various attrbutes.    
+    """Represents a Drink object with various attributes.    
     Used to instantiate all the drinks in the inventory.json file and then populate the CafeStatus object's 
     inventory attribute with Drink objects.
     """
