@@ -18,6 +18,10 @@ from algorithm import record_day
 
 from algorithm import determine_winner
 
+from algorithm import write_results
+
+from algorithm import json
+
 
 def check_dailyevents():
 
@@ -56,9 +60,6 @@ def test_pick_event():
     assert pick_event(len(daily_events)+1) == daily_events[0]
 
     print("pick_event passed")
-
-
-
 
 
 def test_calculate_customers():
@@ -119,6 +120,26 @@ def test_determine_winner():
 
     print("determine_winner passed")
 
+def test_write_results():
+    sample_results = [{
+        "Day": 1, 
+        "Event": "Normal Day", 
+        "Player's profit": 200, 
+        "Rival's profit": 100,
+        "Player's reputation": 3.5,
+        "Rival's reputation": 2.5,
+        "Results": "Player is winning"
+        }]
+
+    write_results(sample_results)
+    with open("cafe_results.json", "r") as r_file:
+        saved_data = json.load(r_file)
+
+    assert saved_data == sample_results 
+
+    print("write_results passed")
+
+
 
 if __name__ == "__main__":
     check_dailyevents()
@@ -129,6 +150,7 @@ if __name__ == "__main__":
     test_record_day()
     test_calculate_demand()
     test_determine_winner()
+    test_write_results()
 
 
 
