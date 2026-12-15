@@ -106,21 +106,20 @@ def calculate_reputation(cafe, demands, sales):
         total_demand = 0
         total_sold = 0
         
-        for item in demands:
-            # i forgot to give demands the values
-            total_demand += demands[item]
-            total_sold += sales[item]
-            
-        if total_demand > 0:
-            if total_sold - total_demand >= 0:
-                change_in_rep += 0.3
-            elif total_sold - total_demand < 0:
-                change_in_rep -= 0.3
+    for item in demands:
+        # i forgot to give demands the values
+        total_demand += demands[item]
+        total_sold += sales[item]
+        
+    if total_demand > 0:
+        if total_sold - total_demand >= 0:
+            change_in_rep += 0.3
+        elif total_sold - total_demand < 0:
+            change_in_rep -= 0.3
     # must keep reputation between 0 and 5
    # found out it was already instantiated 
-    new_reputation = cafe.reputation + change_in_rep
-    cafe.reputation = new_reputation
-    return new_reputation
+    cafe.reputation = cafe.reputation + change_in_rep
+    return cafe.reputation
     
 
 # now use all of this to simulate a day
