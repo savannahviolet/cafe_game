@@ -1,4 +1,7 @@
 from algorithm import create_cafe
+import json                 ### This is where the daily report is actually written out for the player to see. - Cristian
+import pandas as pd 
+
 
 def main():
     print("Welcome to Cafe Game!")
