@@ -1,8 +1,8 @@
 # stuff needed
 # pandas?
 # sorting days by profit and would return scores, so key functions most likely.
-import json
-import pandas as pd
+# import json
+# import pandas as pd                   ### Both the import pandas and import json was unused, their need is in other files, not algorithm.py. - Cristian
 from drinks_class import Drink
 from cafe_status import CafeStatus
 
@@ -20,10 +20,15 @@ def create_cafe(filepath: str = "inventory.json"):
 # things I belive are important when judging appeal of products for algorithm.py
 # as well as other things like custumers per employee. *WE CAN CHANGE THESE IF WE NEED
 
-BASE_PASSERBY = 150 # base amount of passerbys on a single day
-BUY_RATE = 0.6 # 60% of passerbys want a drink at all. increasing reputation can increase BUY_RATE
-CUSTOMERS_PER_EMPLOYEE = 60 # how many customers can one employee serve per day
-EMPLOYEE_COST = 60 # how much to get aditional employees (or we can make it cost per day)
+########################################################################## This is all duplicate code that you're already 
+                                                                         # importing from Danny's game_data.py, so I'm going 
+                                                                         # to comment it out. - Cristian
+# BASE_PASSERBY = 150 # base amount of passerbys on a single day
+# BUY_RATE = 0.6  # 60% of passerbys want a drink at all. increasing 
+#                 # reputation can increase BUY_RATE
+# CUSTOMERS_PER_EMPLOYEE = 60 # how many customers can one employee serve per day
+# EMPLOYEE_COST = 60 # how much to get aditional employees (or we can make it cost per day)
+##########################################################################
 
 # build events into algorithm file
 def pick_event(day):
@@ -56,7 +61,7 @@ def calculate_customers(reputation, mods):
 # workflow
 # calculate demand based on event 
 # calculate reputation based on demand reach
-# create a function to simulate the work day, ahve player choose parts and return their score
+# create a function to simulate the work day, have player choose parts and return their score
 # create a 2-bar histogram each day to compare the current cafe with opposing cafe
 # record the daily results
 # function to run all of these on a loop, so 5 rounds?
@@ -75,13 +80,14 @@ def calculate_demand(drink, mods, estimated_customers):
         demand = demand * mods.cold
     # i need to adjist demand based on the selling price
     low_price, high_price = drink.price_range
-    if drink.price < round(low_price): # does this let you round the number value
+    if drink.price < low_price: # does this let you round the number value ### There is no need to round these values because it gets rid 
+                                                                           ### of the high_price maxmimum  and low_price minimum. - Cristian
         demand = demand * 1.1
-    elif drink.price > round(high_price):
+    elif drink.price > high_price:
         demand = demand * 0.75
-        demand = demand * 1.0
     return int(demand)  ### Force demand to be an integer so that the float math whne setting the stock later in your code doesn't cause an error 
-                        ### due to the Drink.stock setter constraint of stock needing to be an integer. - Cristian
+                        ### due to the Drink.stock setter constraint of stock needing to be an integer. Also got rid of 'demand = demand * 1' since 
+                        ### that doesn't actually do anything - Cristian
 
 
 
@@ -101,25 +107,29 @@ def calculate_reputation(cafe, demands, sales):
         total_demand = 0
         total_sold = 0
         
-        for item in demands:
-            # i forgot to give demands the values
-            total_demand += demands[item]
-            total_sold += sales[item]
-            
-        if total_demand > 0:
-            if total_sold - total_demand >= 0:
-                change_in_rep += 0.3
-            elif total_sold - total_demand < 0:
-                change_in_rep -= 0.3
+    for item in demands:
+        # i forgot to give demands the values
+        total_demand += demands[item]
+        total_sold += sales[item]
+        
+    if total_demand > 0:
+        if total_sold - total_demand >= 0:
+            change_in_rep += 0.3
+        elif total_sold - total_demand < 0:
+            change_in_rep -= 0.3
     # must keep reputation between 0 and 5
    # found out it was already instantiated 
-    new_reputation = cafe.reputation + change_in_rep
-    cafe.reputation = new_reputation
-    return new_reputation
+    cafe.reputation = cafe.reputation + change_in_rep
+    return cafe.reputation
     
 
 # now use all of this to simulate a day
-def simulate_round(cafe, event, stock_orders, prices, employees, mods):
+def simulate_round(cafe, event, stock_orders, prices, employees, mods, is_player: bool = True): ### Added is_player argument so that we can use 
+                                                                                                ### this function for both the player's cafe and 
+                                                                                                ### the rival's cafe (without it, the ReputationEvent 
+                                                                                                ### will just increase both Cafe's reputations). - Cristian
+                                                                    ### NOTE: In 'main.py', when simulating the Rival Cafe's day, make 
+                                                                    ### sure to set the is_player boolean parameter to 'False'!!!
     # should chosen costs be out the whole time?
     # the chosen cost va;ue shpuld probs be out
     chosen_costs = 0
@@ -146,12 +156,23 @@ def simulate_round(cafe, event, stock_orders, prices, employees, mods):
     if total_expenses > cafe.money:
         raise ValueError("Your cafe does not have enough money. \n")
     # add the puchased stock to inventory, amount is current stock plus purchased
-    for item in cafe.inventory:
-        drink = cafe.inventory[item]
-        drink.stock = drink.stock + stock_orders[item]
-    # now need to have stock modifiers 
-        drink.stock = int(drink.stock * mods.stock)
+
+#######################################################################
+    # for item in cafe.inventory:
+    #     drink = cafe.inventory[item]
+    #     drink.stock = drink.stock + stock_orders[item]
+    # # now need to have stock modifiers 
+    #     drink.stock = int(drink.stock * mods.stock)               ### This doesn't use the restock method and actually gets rid of all the 
+                                                                    ### stock that is left over from the previous day; I commented it out 
+                                                                    ### and replaced it with a loop that uses the restock method that adds 
+                                                                    ### to the current stock rather than replace it. - Cristian 
+    
+    for item, drink in cafe.inventory.items():
+        delivered_stock = int(stock_orders[item] * mods.stock)
+        drink.restock(delivered_stock)
+#######################################################################
         
+
     cafe.employees = employees
         
     # use calculate customers function 
@@ -185,7 +206,10 @@ def simulate_round(cafe, event, stock_orders, prices, employees, mods):
     profit = earnings - total_expenses
     cafe.money = cafe.money + profit
     calculate_reputation(cafe, drink_demand, sales)
-    
+    if is_player:                                       ### I added this line so that the cafe's reputation is updated based on the 'ReputationEvent' modifier 
+        cafe.reputation += mods.reputation              ### that is imported from 'game_data.py'. - Cristian
+    else:
+        cafe.reputation -= mods.reputation 
     
     daily_result = {"Customers": customers, # Fix formatting here to make it look cleaner - Cristian
                     "Demand": drink_demand, 
@@ -205,22 +229,22 @@ def get_rival_results(rival_cafe, event, mods):
         low_price, high_price = drink.price_range
         
         rival_prices[item] = (low_price + high_price) / 2        
-        if event["NAME"] == "Rainstorm":
-            rival_stock = {"Latte": 30, "Espresso": 25, "Ice Coffee": 5, "Smoothie": 10}
-        elif event["NAME"] == "Block Party!": 
-            rival_stock = {"Latte": 25, "Espresso": 20, "Ice Coffee": 25, "Smoothie": 10}
+    if event.name == "Rainstorm":
+        rival_stock = {"Latte": 30, "Espresso": 25, "Ice Coffee": 5, "Smoothie": 10}
+    elif event.name == "Block Party!": 
+        rival_stock = {"Latte": 25, "Espresso": 20, "Ice Coffee": 25, "Smoothie": 10}
+        
+    else:
+        rival_stock = {"Latte": 20, "Espresso": 15, "Ice Coffee": 15, "Smoothie": 10}
+        
+    # traffic 
+    if event.name == "Block Party!":
+        rival_employees = 2
+    else:
+        rival_employees = 1
+        # thinking of how rep should be changes
             
-        else:
-            rival_stock = {"Latte": 20, "Espresso": 15, "Ice Coffee": 15, "Smoothie": 10}
-            
-        # traffic 
-        if event.name == "Block Party!":
-            rival_employees = 2
-        else:
-            rival_employees = 1
-            # thinking of how rep should be changes
-            
-        return rival_stock, rival_prices, rival_employees
+    return rival_stock, rival_prices, rival_employees
         
         
         
@@ -262,7 +286,9 @@ def determine_winner(player_cafe, rival_cafe):
         return "Tie; neither cafe wins"
 
 
-def write_results (results):
-    with open("cafe_results.json", "w") as r_file:
-        json.dump(results, r_file)
+# def write_results (results):                  ### There is no need for this to exists because we can just use the imported module 
+                                                ### to do CafeStatus.record_history() to save the history write it to the record 
+                                                ### file. - Cristian 
+#     with open("cafe_results.json", "w") as r_file:
+#         json.dump(results, r_file)
 # need this all to be looped

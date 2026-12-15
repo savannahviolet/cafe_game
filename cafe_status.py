@@ -1,7 +1,10 @@
+"""The purpose of this file is to create the CafeStatus class, which will be used to instantiate a Cafe object and house all the Cafe's stats inside the CafeStatus object's attributes."""
+
 import json
 from drinks_class import Drink
 
 class CafeStatus:
+    """Instantiates a Cafe object and houses all the Cafe's stats inside the CafeStatus object's attributes."""
     def __init__(self, money:float, inventory:list = None, employees:int = 0, reputation:float = 2.5): # Changes baseline default reputation from 0.1 to 2.5 to match STARTING REPUTATION variables.
         self.money = money
         self._reputation = reputation
@@ -29,10 +32,20 @@ class CafeStatus:
             self._reputation = 0.0
 
     def load_inventory(self, filepath: str):
-        """Loads drinks from a JSON file and populates the Cafe's inventory (self.inventory)"""
+        """Loads drinks from a JSON file and populates the Cafe's inventory (self.inventory)
+        
+        Args:
+            filepath (str): Path to the JSON file containing drink data (inventory.json).
+        Returns:
+            None
+        Side effects:
+            Populates the CafeStatus object's inventory with Drink objects based on the data in the 
+            JSON file.
+        """
         with open(filepath, "r") as file_connection:
             menu_data = json.load(file_connection)
 
+        self.inventory = {}
         for name, details in menu_data.items(): # iterates through the dictionary of dictionaries that holds all the 'menu_data' and instantiates all the 
             low_price, high_price = details["price_range"]
             default_price = round((low_price + high_price) / 2, 2)
@@ -54,7 +67,19 @@ class CafeStatus:
 # import pandas, will save cafe updates to a file, read file, .hist() results
 
     def record_history(self, daily_result: dict, filepath: str = "game_history.json"): ### Savannah's code will use this method when the Cafe's daily stats is stored inside 'daily_results'. 
-        """Appends a day's results dictionary and saves the history to JSON."""
+        """Appends a day's results dictionary and saves the history to JSON.
+        
+        Args: 
+            daily_result (dict): A dictionary containing the day's results from algorithm.py.
+            filepath (str): Path to the JSON file where history will be saved. Defaults to "game_history.json".
+            
+        Returns:
+            None
+        
+        Side effects:
+            Appends the daily_result to the CafeStatus object's history and writes the updated history to the 
+            specified JSON file.
+        """
         self.history.append(daily_result)
         with open(filepath, "w") as file_connection:
             json.dump(self.history, file_connection, indent=4)
