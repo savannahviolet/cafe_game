@@ -218,20 +218,20 @@ def get_rival_results(rival_cafe, event, mods):
         low_price, high_price = drink.price_range
         
         rival_prices[item] = (low_price + high_price) / 2        
-        if event.name == "Rainstorm":
-            rival_stock = {"Latte": 30, "Espresso": 25, "Ice Coffee": 5, "Smoothie": 10}
-        elif event.name == "Block Party!": 
-            rival_stock = {"Latte": 25, "Espresso": 20, "Ice Coffee": 25, "Smoothie": 10}
-            
-        else:
-            rival_stock = {"Latte": 20, "Espresso": 15, "Ice Coffee": 15, "Smoothie": 10}
-            
-        # traffic 
-        if event.name == "Block Party!":
-            rival_employees = 2
-        else:
-            rival_employees = 1
-            # thinking of how rep should be changes
+    if event.name == "Rainstorm":
+        rival_stock = {"Latte": 30, "Espresso": 25, "Ice Coffee": 5, "Smoothie": 10}
+    elif event.name == "Block Party!": 
+        rival_stock = {"Latte": 25, "Espresso": 20, "Ice Coffee": 25, "Smoothie": 10}
+        
+    else:
+        rival_stock = {"Latte": 20, "Espresso": 15, "Ice Coffee": 15, "Smoothie": 10}
+        
+    # traffic 
+    if event.name == "Block Party!":
+        rival_employees = 2
+    else:
+        rival_employees = 1
+        # thinking of how rep should be changes
             
     return rival_stock, rival_prices, rival_employees
         
