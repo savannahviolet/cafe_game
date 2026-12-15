@@ -14,6 +14,8 @@ from algorithm import compare_day
 
 from algorithm import pick_event
 
+from algorithm import record_day
+
 
 def check_dailyevents():
 
@@ -54,6 +56,9 @@ def test_pick_event():
     print("pick_event passed")
 
 
+
+
+
 def test_calculate_customers():
     assert calculate_customers(2.5, DailyModifiers()) == 90
     assert calculate_customers(2.5, DailyModifiers(traffic=1.5)) == 135
@@ -69,6 +74,22 @@ def test_compare_day():
     assert compare_day(player, rival) == "Player is winning"
 
     print("compare_day passed")
+
+def test_record_day():
+    event = daily_events[0]
+    player_results = {"Profit": 200, "Reputation": 3.5, "Money": 500, "Customers": 50}
+    rival_results = {"Profit": 100, "Reputation": 2.5, "Money": 400, "Customers": 40}
+    recorded = record_day(1, event, player_results, rival_results)
+
+    assert recorded["Day"] == 1
+    assert recorded["Event"] == "Normal Day"
+    assert recorded["Player's profit"] == 200
+    assert recorded["Rival's profit"] == 100
+    assert recorded["Player's reputation"] == 3.5
+    assert recorded["Rival's reputation"] == 2.5
+    assert recorded["Results"] == "Player is winning"
+
+    print("record_day passed")
 
 # create test for demand
 def test_calculate_demand():
@@ -94,7 +115,7 @@ if __name__ == "__main__":
     test_pick_event()
     test_calculate_customers()
     test_compare_day()
-
+    test_record_day()
 
     test_calculate_demand()
 
