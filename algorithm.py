@@ -20,10 +20,15 @@ def create_cafe(filepath: str = "inventory.json"):
 # things I belive are important when judging appeal of products for algorithm.py
 # as well as other things like custumers per employee. *WE CAN CHANGE THESE IF WE NEED
 
-BASE_PASSERBY = 150 # base amount of passerbys on a single day
-BUY_RATE = 0.6 # 60% of passerbys want a drink at all. increasing reputation can increase BUY_RATE
-CUSTOMERS_PER_EMPLOYEE = 60 # how many customers can one employee serve per day
-EMPLOYEE_COST = 60 # how much to get aditional employees (or we can make it cost per day)
+########################################################################## This is all duplicate code that you're already 
+                                                                         # importing from Danny's game_data.py, so I'm going 
+                                                                         # to comment it out. - Cristian
+# BASE_PASSERBY = 150 # base amount of passerbys on a single day
+# BUY_RATE = 0.6  # 60% of passerbys want a drink at all. increasing 
+#                 # reputation can increase BUY_RATE
+# CUSTOMERS_PER_EMPLOYEE = 60 # how many customers can one employee serve per day
+# EMPLOYEE_COST = 60 # how much to get aditional employees (or we can make it cost per day)
+##########################################################################
 
 # build events into algorithm file
 def pick_event(day):
