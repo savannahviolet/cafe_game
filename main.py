@@ -1,7 +1,7 @@
-from algorithm import create_cafe
+from algorithm import create_cafe, simulate_round
 import json                 ### This is where the daily report is actually written out for the player to see. - Cristian
 import pandas as pd 
-from game_data import daily_events
+from game_data import daily_events, DailyModifiers
 
 
 def main():
@@ -46,6 +46,20 @@ def main():
 
 
         elif player_choice == "3":
+            mods = DailyModifiers() # this will apply the next days modifiers 
+            event.apply_modifiers(mods)
+
+            # sets all drinks to 0 new stock and keeps their existing prices
+            stock_orders = {}
+            prices = {}
+            for name in cafe.inventory:
+                drink = cafe.inventory[name]
+                stock_orders[name] = 0
+                prices[name] = drink.price
+
+            # this sould now run the day, hopefully :)
+            result = simulate_round(cafe, event, stock_orders, prices, cafe.employees, mods)
+
             print("Day ended")
             current_day += 1
             new_day = True # since day is ended 
