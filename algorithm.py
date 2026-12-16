@@ -271,12 +271,12 @@ def determine_winner(player_cafe, rival_cafe):
     """Determines the winner of the game based on earnings and reputation."""
     if (player_cafe.money > rival_cafe.money and 
             player_cafe.reputation > rival_cafe.reputation):
-        return "The player's cafe has won!"
+        return "☆(≧▽≦)☆ The player's cafe has won ☆(≧▽≦)☆ !"
     elif (rival_cafe.money > player_cafe.money and 
             rival_cafe.reputation > player_cafe.reputation):
-        return "The rival's cafe has won!"
+        return "（◞‸◟） The rival's cafe has won （◞‸◟) !"
     else:
-        return "Tie; neither cafe wins"
+        return "(ㆆ ᴗ ㆆ) Tie; neither cafe wins (ㆆ ᴗ ㆆ)"
 
 
 # def write_results (results):                  ### There is no need for this to exists because we can just use the imported module 

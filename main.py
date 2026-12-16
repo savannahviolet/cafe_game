@@ -1,4 +1,4 @@
-from algorithm import create_cafe, simulate_round
+from algorithm import create_cafe, simulate_round, get_rival_results, determine_winner
 import json                 ### This is where the daily report is actually written out for the player to see. - Cristian
 import pandas as pd 
 from game_data import daily_events, DailyModifiers, TOTAL_DAYS
@@ -8,6 +8,7 @@ def main():
     print("~旦_ (^O^ ) Welcome to The Daily Grind ~旦_ (^O^ ) !")
 
     cafe = create_cafe()
+    rival_cafe = create_cafe()
 
     running = True 
     current_day = 1
@@ -99,6 +100,9 @@ def main():
 
             # this sould now run the day, hopefully :)
             result = simulate_round(cafe, event, stock_orders, prices, cafe.employees, mods)
+            
+            rival_stock, rival_prices, rival_employees = get_rival_results(rival_cafe, event, mods)
+            rival_result = simulate_round(rival_cafe, event, rival_stock, rival_prices, rival_employees, mods, is_player=False)
 
             print("\nDay ended\n")
             ######### i want the player to see their stats
@@ -133,8 +137,18 @@ def main():
 
     if current_day > TOTAL_DAYS:
         print("\n You have completed all five days!")
+        
+        print("\n Your Cafe:")
         print("Final Earnings: ", cafe.money)
         print("Final Reputation: ", cafe.reputation)
+        
+        print("\n Rival Cafe")
+        print("Final Earnings: ", rival_cafe.money)
+        print("Final Reputation: ", rival_cafe.reputation)
+        
+        input("\n(*￣Ｏ￣)ノ🥁 To find out who wins, press Enter/Return (*￣Ｏ￣)ノ🥁 ! ")
+
+
 
 if __name__ == "__main__":
     main()
