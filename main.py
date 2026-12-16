@@ -53,35 +53,35 @@ def main():
 
 
         if player_choice == "1":
-            print ("Buy products selected")
-            ############################# edits done by savannah
-            # giving the plauyer the drink options and selection
-            # also need to do price
-            
-            employees = int(input("How many employees would you like to hire?\n"))
+            print("Buy products selected")
+            try:
+                employees = int(input("How many employees would you like to hire? (Min 1)\n"))
+                if employees < 1:
+                    print("You need at least 1 employee. Keeping current staff.")
+                else:
+                    cafe.employees = employees
 
-            
-            for name in cafe.inventory:
-                drink = cafe.inventory[name]
-                
-                print(f"\n {name}")
-                print(f"Current price: ${drink.price}")
-                print(f"Cost per drink: ${drink.item_cost}")
-                amount = int(input("How many would you like to buy?\n"))
-                
-                if amount < 0:
-                    print("You cannot buy a negative amount.")
-                else:
-                    stock_orders[name] += amount
+                for name in cafe.inventory:
+                    drink = cafe.inventory[name]
+                    print(f"\n {name}")
+                    print(f"Current price: ${drink.price} (Recommended: ${drink.price_range[0]:.2f} - ${drink.price_range[1]:.2f})")
+                    print(f"Cost per drink: ${drink.item_cost}")
+                    amount = int(input("How many would you like to buy?\n"))
                     
-                player_price = float(input("How much would you like to sell the drink for? \n"))
-                
-                if player_price > 0:
-                    prices[name] = player_price
-                else:
-                    print("The price must be greater than zero.")
-                    
-            print("Purchases recorded!")
+                    if amount < 0:
+                        print("You cannot buy a negative amount.")
+                    else:
+                        stock_orders[name] += amount
+                        
+                    player_price = float(input("How much would you like to sell the drink for? \n"))
+                    if player_price > 0:
+                        prices[name] = player_price
+                    else:
+                        print("The price must be greater than zero.")
+                        
+                print("Purchases and prices recorded!")
+            except ValueError:
+                print("Invalid input. Please enter valid numbers.")
                     
         elif player_choice == "2":
             print(f"\n Your cafe's current stats: \n")
