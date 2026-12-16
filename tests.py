@@ -166,7 +166,7 @@ def test_determine_winner():
     rival_cafe = CafeStatus(money = 100, reputation = 4.0)
 
     result = determine_winner(player_cafe, rival_cafe)
-    assert result == "The player's cafe has won!"
+    assert result == "☆(≧▽≦)☆ The player's cafe has won ☆(≧▽≦)☆ !"
 
     print("determine_winner passed")
 

@@ -238,7 +238,7 @@ def get_rival_results(rival_cafe, event, mods):
         
         
         
-# def compare_day(player_results, rival_results):
+def compare_day(player_results, rival_results):
     """Shows the current difference """
     if (player_results["Profit"] > rival_results["Profit"] and 
         player_results["Reputation"] > rival_results["Reputation"]): ### Fixed some capitalization discrepancies between this compare_day function and the 
