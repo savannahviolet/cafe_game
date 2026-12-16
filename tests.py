@@ -22,6 +22,8 @@ from algorithm import calculate_reputation
 
 from algorithm import get_modifiers
 
+from algorithm import get_rival_results
+
 def check_dailyevents():
 
     for event in daily_events:
@@ -75,6 +77,18 @@ def test_calculate_customers():
     assert calculate_customers(0.5, DailyModifiers()) == 70
 
     print("calculate_customers passed")
+
+def test_get_rival_results():
+    rival_cafe = create_cafe()
+    event = daily_events[2]
+    mods = get_modifiers(event)
+
+    stock, prices, employees = get_rival_results(rival_cafe, event, mods)
+    assert stock == {"Latte": 25, "Espresso": 20, "Ice Coffee": 25, "Smoothie": 10}
+    assert prices == {"Latte": 4.25, "Espresso": 2.75, "Ice Coffee": 3.75, "Smoothie": 5.5}
+    assert employees == 2
+
+    print("get_rival_results passed")
 
 def test_compare_day():
     player = {"Profit": 100, "Reputation": 3.5}
@@ -143,6 +157,7 @@ if __name__ == "__main__":
     test_pick_event()
     test_get_modifiers()
     test_calculate_customers()
+    test_get_rival_results()
     test_compare_day()
     test_record_day()
     test_calculate_demand()
