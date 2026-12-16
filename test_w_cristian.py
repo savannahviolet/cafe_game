@@ -3,6 +3,8 @@ import pytest
 from drinks_class import Drink
 from cafe_status import CafeStatus
 
+
+### Drinks Class Tests:     #######################################################
 def test_drink_init():
     """Verify Drink attributes, getter-only"""
     latte = Drink(
@@ -45,7 +47,7 @@ def test_drink_price_rounding():
         
 def test_drink_stock_setter():
     """Verify that stock can be set and raises errors for invalid values"""
-    drink = Drink("Iced Coffee", 3.75, "cold", 1.00, (3.00, 4.50), 0.25, stock = 5)
+    drink = Drink("Iced Coffee", 3.75, "cold", 1.00, (3.00, 4.50), 0.25, stock=5)
     
     drink.restock(10)
     assert drink.stock == 15
@@ -83,3 +85,15 @@ def test_drink_sell_relation_to_stock_and_times_sold():
     assert smoothie.stock == 0
     assert smoothie.times_sold == 12 # Times_sold should not increase.
     
+def test_drink_selling_mechanism():
+    """Verify that sell() rejects negative numbers, floats, and booleans."""
+    drink = Drink("Latte", 4.25, "hot", 1.20, (3.50, 5.00), 0.35, stock=10)
+
+    with pytest.raises(ValueError):
+        drink.sell(-2)
+    with pytest.raises(TypeError):
+        drink.sell(3.5)
+    with pytest.raises(TypeError):
+        drink.sell(True)
+################################################################################
+
