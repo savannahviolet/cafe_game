@@ -5,7 +5,7 @@ from game_data import daily_events, DailyModifiers, TOTAL_DAYS
 
 
 def main():
-    print("(＾▽＾) Welcome to Cafe Game (＾▽＾)!")
+    print("~旦_ (^O^ ) Welcome to The Daily Grind ~旦_ (^O^ ) !")
 
     cafe = create_cafe()
 
@@ -100,7 +100,7 @@ def main():
             # this sould now run the day, hopefully :)
             result = simulate_round(cafe, event, stock_orders, prices, cafe.employees, mods)
 
-            print("Day ended")
+            print("\nDay ended\n")
             ######### i want the player to see their stats
             print(f"\n Day {current_day} is over.")
             print("\n --- Daily Results ---")
@@ -124,7 +124,7 @@ def main():
             new_day = True # since day is ended 
 
         elif player_choice == "4":
-            print("Goodbye!")
+            print("ヾ(＾∇＾) Goodbye ヾ(＾∇＾) !")
             running = False 
             break
 
