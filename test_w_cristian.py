@@ -95,5 +95,22 @@ def test_drink_selling_mechanism():
         drink.sell(3.5)
     with pytest.raises(TypeError):
         drink.sell(True)
-################################################################################
+######################################################################################
+### Cafe Status Tests:     ###########################################################
+def test_cafe_status_init_with_inventory_loading():
+    """Verify that CafeStatus an inventory list into a dictionary of Drink objects."""
+    latte = Drink("Latte", 4.25, "hot", 1.20, (3.50, 5.00), 0.35)
+    espresso = Drink("Espresso", 2.75, "hot", 0.80, (2.00, 3.50), 0.25)
+    
+    cafe = CafeStatus(money=300.0, inventory=[latte, espresso], employees=1, reputation=2.5)
+    
+    assert cafe.money == 300.0
+    assert cafe.employees == 1
+    assert cafe.reputation == 2.5
+    assert cafe.history == []
+    assert set(cafe.inventory.keys()) == {"Latte", "Espresso"}
+    assert cafe.inventory["Latte"] is latte
+    assert cafe.inventory["Espresso"] is espresso
+    
 
+######################################################################################
