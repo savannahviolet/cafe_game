@@ -233,7 +233,26 @@ def get_rival_results(rival_cafe, event, mods):
     else:
         rival_employees = 1
         # thinking of how rep should be changes
-            
+        # potential error in rival not having enough money when buying stock
+    stock_cost = 0
+    for item in rival_stock:
+        drink = rival_cafe.inventory[item]
+        stock_cost += drink.item_cost * rival_stock[item]
+        
+        # emsure rival can afford
+    if stock_cost + (rival_employees * EMPLOYEE_COST) > rival_cafe.money:
+        rival_employees = 1
+        # also need to make sure to limit drinks / stock purchases
+    while stock_cost + (rival_employees * EMPLOYEE_COST) > rival_cafe.money:
+        for item in rival_stock:
+            if rival_stock[item] > 0:
+                rival_stock[item] -= 1
+        stock_cost = 0
+        # start over for stock amounts
+        for item in rival_stock:
+            drink = rival_cafe.inventory[item]
+            stock_cost += drink.item_cost * rival_stock[item]
+    
     return rival_stock, rival_prices, rival_employees
         
         
