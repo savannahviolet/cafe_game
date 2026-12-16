@@ -93,6 +93,8 @@ def calculate_demand(drink, mods, estimated_customers):
 
 def calculate_reputation(cafe, demands, sales):
     change_in_rep = 0
+    total_demand = 0 # moved total_demand and total_sold outside of the for loop which was causing an issue - Daniel
+    total_sold = 0
     for item in cafe.inventory:
         drink = cafe.inventory[item]
         # i realize i do this multiple times, so idk if i need to do this again cost, price_range, temperature, appeal = _MENU[item.name]
@@ -104,8 +106,6 @@ def calculate_reputation(cafe, demands, sales):
         else:
             change_in_rep += 0.4
         # i need to calculate the demand met to see if that changes the rep as well
-        total_demand = 0
-        total_sold = 0
         
     for item in demands:
         # i forgot to give demands the values
