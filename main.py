@@ -5,7 +5,7 @@ from game_data import daily_events, DailyModifiers, TOTAL_DAYS
 
 
 def main():
-    print("Welcome to Cafe Game!")
+    print("(＾▽＾) Welcome to Cafe Game (＾▽＾)!")
 
     cafe = create_cafe()
 
@@ -115,7 +115,8 @@ def main():
                 drink = cafe.inventory[item]
                 print(f"{item} - Stock: {drink.stock}")                
             
-            
+            if current_day < TOTAL_DAYS:
+                input("\n(✿◠‿◠) Press Enter/Return to continue to the next day (✿◠‿◠)! ")
             current_day += 1
             new_day = True # since day is ended 
 
