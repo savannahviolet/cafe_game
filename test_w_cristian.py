@@ -133,5 +133,22 @@ def test_cafe_status_reputation_setter():
     with pytest.raises(TypeError):
         cafe.reputation = "3.0"
         
-    
+def test_cafe_status_load_inventory():
+    """Verifies that load_inventory reads inventory.json and populates the inventory withDrink objects."""
+    cafe = CafeStatus(money=300.0, employees=1)
+    cafe.load_inventory("inventory.json")
+
+    assert len(cafe.inventory) == 4
+    assert set(cafe.inventory.keys()) == {"Latte", "Espresso", "Ice Coffee", "Smoothie"}
+
+    latte = cafe.inventory["Latte"]
+    assert isinstance(latte, Drink)
+    assert latte.price == 4.25
+    assert latte.cost == 1.20
+    assert latte.temperature == "hot"
+    assert latte.price_range == (3.50, 5.00)
+    assert latte.appeal == 0.35
+    assert latte.stock == 0
+
+
 ######################################################################################
