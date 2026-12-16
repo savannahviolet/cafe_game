@@ -112,5 +112,26 @@ def test_cafe_status_init_with_inventory_loading():
     assert cafe.inventory["Latte"] is latte
     assert cafe.inventory["Espresso"] is espresso
     
-
+def test_cafe_status_reputation_setter():
+    """Verify that reputation is set between 0.0 and 5.0, rounded to 1 decimal place. Checks reputation type."""
+    cafe = CafeStatus(money=200.0)
+    
+    cafe.reputation = 4.6767
+    assert cafe.reputation == 4.7
+    
+    cafe.reputation = 6.76767
+    assert cafe.reputation == 5.0
+    
+    cafe.reputation = -2.3
+    assert cafe.reputation == 0.0
+    
+    cafe.reputation = 3.14
+    assert cafe.reputation == 3.1
+    
+    with pytest.raises(TypeError):
+        cafe.reputation = True
+    with pytest.raises(TypeError):
+        cafe.reputation = "3.0"
+        
+    
 ######################################################################################
