@@ -144,7 +144,7 @@ def simulate_round(cafe, event, stock_orders, prices, employees, mods, is_player
         if drink_amount < 0:
             raise ValueError("You cannot have negative stock.")
             # calculate the amount a user is purchasing
-        chosen_costs = chosen_costs + (drink.cost * drink_amount)
+        chosen_costs = chosen_costs + (drink.item_cost * drink_amount) # Fixed an error: the atribute in cafe.inventory is called item_cost insted of cost - Daniel
         # need to provide errors for every possibility to have a zero value
     ############################################################################# Everything in this section (between the comment lines) I unindented so that 
                                                                                 # it isn't nested in the 'for name in cafe.inventory' loop - Written by Cristian
