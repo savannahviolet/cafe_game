@@ -108,9 +108,16 @@ def main():
                # drink = cafe.inventory[name]
               #  stock_orders[name] = 0
               #  prices[name] = drink.price
-
+            try:
             # this sould now run the day, hopefully :)
-            result = simulate_round(cafe, event, stock_orders, prices, cafe.employees, mods)
+            # overspending causes entire game to crash, need to raise error.
+                result = simulate_round(cafe, event, stock_orders, prices, cafe.employees, mods)
+            except ValueError as err:
+                print(f"\n This round cannot be ended.")
+                print("Pending stock orders will be reset so you can reorder within your budget.")
+                for name in stock_orders:
+                    stock_orders[name] = 0
+                continue
             
             rival_stock, rival_prices, rival_employees = get_rival_results(rival_cafe, event, mods)
             rival_result = simulate_round(rival_cafe, event, rival_stock, rival_prices, rival_employees, mods, is_player=False)
