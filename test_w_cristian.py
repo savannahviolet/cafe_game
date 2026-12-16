@@ -1,3 +1,4 @@
+import os
 import json
 import pytest
 from drinks_class import Drink
@@ -149,6 +150,36 @@ def test_cafe_status_load_inventory():
     assert latte.price_range == (3.50, 5.00)
     assert latte.appeal == 0.35
     assert latte.stock == 0
+
+def test_cafe_status_record_history():
+    """Verifies that record_history appends daily entries to the history list and saves them to a JSON file."""
+    test_filename = "test_history.json"
+    cafe = CafeStatus(money=300.0, employees=1)
+    
+    day_1 = {"Day": 1, "Event": "Normal Day", "Player's profit": 49.0}
+    day_2 = {"Day": 2, "Event": "Supply Shortage", "Player's profit": 30.0}
+    
+    cafe.record_history(day_1, filepath=test_filename)
+    cafe.record_history(day_2, filepath=test_filename)
+    
+    assert len(cafe.history) == 2
+    
+    with open(test_filename, "r") as file_connection:
+        saved_history = json.load(file_connection)
+    
+    assert len(saved_history) == 2
+    assert saved_history[0]["Event"] == "Normal Day"
+    assert saved_history[1]["Event"] == "Supply Shortage"
+    assert saved_history[0]["Player's profit"] == 49.0
+    assert saved_history[1]["Player's profit"] == 30.0
+    assert saved_history[0]["Day"] == 1
+    assert saved_history[1]["Day"] == 2
+    
+    if os.path.exists(test_filename):
+        os.remove(test_filename)  # Clean up test file after verification because I don't want these on my computer.
+
+
+
 
 
 ######################################################################################
