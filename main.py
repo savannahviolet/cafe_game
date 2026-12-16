@@ -45,6 +45,10 @@ def main():
             ############################# edits done by savannah
             # giving the plauyer the drink options and selection
             # also need to do price
+            
+            employees = int(input("How many employees would you like to hire?\n"))
+
+            
             for name in cafe.inventory:
                 drink = cafe.inventory[name]
                 
@@ -81,8 +85,7 @@ def main():
 
 
         elif player_choice == "3":
-            # need to add employees
-            employees = int(input("How many employees would you like to hire?\n"))
+            # need to add employees            
             mods = DailyModifiers() # this will apply the next days modifiers 
             event.apply_modifiers(mods)
 ################# This all needed to be in option 1
@@ -123,6 +126,7 @@ def main():
         elif player_choice == "4":
             print("Goodbye!")
             running = False 
+            break
 
         else:
             print("Invalid choice. Please chose a number from 1-4") 
