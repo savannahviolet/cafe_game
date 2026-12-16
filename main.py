@@ -33,7 +33,7 @@ def main():
 
         #Player choices
         print("1. Buy Products")
-        print("2. Cafe Satus")
+        print("2. Cafe Status")
         print("3. End Day")
         print("4. Quit Game")
 
@@ -68,32 +68,54 @@ def main():
             print("Purchases recorded!")
                     
         elif player_choice == "2":
+            print(f"\n Your cafe's current stats: \n")
             print("Money:", cafe.money)
             print("Employees:", cafe.employees)
             print("Reputation:", cafe.reputation)
             for item in cafe.inventory:
                 drink = cafe.inventory[item]
                 print(f"{item} - Stock: {drink.stock}")
+                print(f"Price: ${drink.price}")
         
         
 
 
         elif player_choice == "3":
+            # need to add employees
+            employees = int(input("How many employees would you like to hire?\n"))
             mods = DailyModifiers() # this will apply the next days modifiers 
             event.apply_modifiers(mods)
-
+################# This all needed to be in option 1
             # sets all drinks to 0 new stock and keeps their existing prices
-            stock_orders = {}
-            prices = {}
-            for name in cafe.inventory:
-                drink = cafe.inventory[name]
-                stock_orders[name] = 0
-                prices[name] = drink.price
+            # stock_orders = {}
+            # prices = {}
+            #for name in cafe.inventory:
+               # drink = cafe.inventory[name]
+              #  stock_orders[name] = 0
+              #  prices[name] = drink.price
 
             # this sould now run the day, hopefully :)
             result = simulate_round(cafe, event, stock_orders, prices, cafe.employees, mods)
 
             print("Day ended")
+            ######### i want the player to see their stats
+            print(f"\n Day {current_day} is over.")
+            print("\n --- Daily Results ---")
+            print("Customers:", result["Customers"])
+            print("Revenue: $", round(result["Revenue"], 2))
+            print("Expenses: $", round(result["Expenses"], 2))
+            print("Profit: $", round(result["Profit"], 2))
+            print("Remaining Funds: $", round(cafe.money, 2))
+            print("Reputation: ", cafe.reputation)
+            print("Employees: ", cafe.employees)
+            
+            print("\n--- Updated Cafe Stats ---\n")
+            
+            for item in cafe.inventory:
+                drink = cafe.inventory[item]
+                print(f"{item} - Stock: {drink.stock}")                
+            
+            
             current_day += 1
             new_day = True # since day is ended 
 
