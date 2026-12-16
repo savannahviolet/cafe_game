@@ -24,6 +24,8 @@ from algorithm import get_modifiers
 
 from algorithm import get_rival_results
 
+from algorithm import simulate_round
+
 def check_dailyevents():
 
     for event in daily_events:
@@ -89,6 +91,25 @@ def test_get_rival_results():
     assert employees == 2
 
     print("get_rival_results passed")
+
+def test_simulate_round():
+    cafe = create_cafe()
+    event = daily_events[2]
+    mods = get_modifiers(event)
+    stock_orders = {"Latte": 10, "Espresso": 10, "Ice Coffee": 10, "Smoothie": 10}
+    prices = {"Latte": 4.25, "Espresso": 2.75, "Ice Coffee": 3.75, "Smoothie": 5.5}
+
+    result = simulate_round(cafe, event, stock_orders, prices, 1, mods, is_player= True)
+
+    assert result ["Customers"] == 60
+    assert result ["Revenue"] == 157.0
+    assert result ["Expenses"] == 108.0
+    assert result ["Profit"] == 49.0
+    assert result ["Money"] == 349.0
+    assert result ["Reputation"] == 3.8
+
+    print("simulate_round passed")
+
 
 def test_compare_day():
     player = {"Profit": 100, "Reputation": 3.5}
@@ -157,6 +178,7 @@ if __name__ == "__main__":
     test_pick_event()
     test_get_modifiers()
     test_calculate_customers()
+    test_simulate_round()
     test_get_rival_results()
     test_compare_day()
     test_record_day()
