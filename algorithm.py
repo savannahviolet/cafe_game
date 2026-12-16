@@ -19,11 +19,11 @@ def create_cafe(filepath: str = "inventory.json"):
 
 # build events into algorithm file
 def pick_event(day):
-    """ the event for a givin day"""
+    """Selects the event for the given day."""
     return daily_events[(day - 1) % len(daily_events)] 
 
 def get_modifiers(event):
-    """ Add DailyEvent to daily modifiers"""
+    """ Add DailyEvent to daily modifiers."""
     mods = DailyModifiers()
     event.apply_modifiers(mods)
     return mods
@@ -79,6 +79,7 @@ def calculate_demand(drink, mods, estimated_customers):
 
 
 def calculate_reputation(cafe, demands, sales):
+    """Calculates the player's reputation based on their item pricing."""
     change_in_rep = 0
     total_demand = 0 # moved total_demand and total_sold outside of the for loop which was causing an issue - Daniel
     total_sold = 0
@@ -112,6 +113,7 @@ def calculate_reputation(cafe, demands, sales):
 
 # now use all of this to simulate a day
 def simulate_round(cafe, event, stock_orders, prices, employees, mods, is_player: bool = True): ### Added is_player argument so that we can use 
+    """Runs the overall game based on player's decisions."""
                                                                                                 ### this function for both the player's cafe and 
                                                                                                 ### the rival's cafe (without it, the ReputationEvent 
                                                                                                 ### will just increase both Cafe's reputations). - Cristian
@@ -210,6 +212,7 @@ def simulate_round(cafe, event, stock_orders, prices, employees, mods, is_player
     return daily_result ### This variable is important with relation to the 'cafe_status.py' file's 'record_history' method when we want to start to visualize the daily stats.
 
 def get_rival_results(rival_cafe, event, mods):
+    """Generates the amount of items the rival purchases depending on the day."""
     rival_prices = {}
     
     for item, drink in rival_cafe.inventory.items():
@@ -235,7 +238,8 @@ def get_rival_results(rival_cafe, event, mods):
         
         
         
-def compare_day(player_results, rival_results):
+# def compare_day(player_results, rival_results):
+    """Shows the current difference """
     if (player_results["Profit"] > rival_results["Profit"] and 
         player_results["Reputation"] > rival_results["Reputation"]): ### Fixed some capitalization discrepancies between this compare_day function and the 
                                                                      ### following record_day function (would've otherwise raised a 'KeyError'). - Cristian
@@ -247,6 +251,7 @@ def compare_day(player_results, rival_results):
         return "Tie; neither is winning"
 
 def record_day(day, event, player_results, rival_results): ### Adjusted formating so that it is easier to read. - Cristian
+    """Records the player's results depending on their decisions during the game day."""
     daily_result = compare_day(player_results, rival_results)
     results = {"Day": day, 
                "Event": event.name, 
@@ -263,6 +268,7 @@ def record_day(day, event, player_results, rival_results): ### Adjusted formatin
 
 
 def determine_winner(player_cafe, rival_cafe):
+    """Determines the winner of the game based on earnings and reputation."""
     if (player_cafe.money > rival_cafe.money and 
             player_cafe.reputation > rival_cafe.reputation):
         return "The player's cafe has won!"

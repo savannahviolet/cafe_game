@@ -126,6 +126,10 @@ def main():
         else:
             print("Invalid choice. Please chose a number from 1-4") 
 
+    if current_day > TOTAL_DAYS:
+        print("\n You have completed all five days!")
+        print("Final Earnings: ", cafe.money)
+        print("Final Reputation: ", cafe.reputation)
 
 if __name__ == "__main__":
     main()
