@@ -2,6 +2,17 @@ from algorithm import create_cafe, simulate_round, get_rival_results, determine_
 import json                 ### This is where the daily report is actually written out for the player to see. - Cristian
 import pandas as pd 
 from game_data import daily_events, DailyModifiers, TOTAL_DAYS
+import matplotlib.pyplot as plt
+
+def graph(title, player_result, rival_result):
+    labels = ["You", "Rival"]
+    values = [player_result, rival_result]
+
+    plt.figure()
+    plt.bar(labels, values)
+    plt.title(title)
+    plt.ylabel("Score")
+    plt.show()
 
 
 def main():
@@ -150,6 +161,11 @@ def main():
         winner = determine_winner(cafe, rival_cafe)
         print("\n Final Result")
         print(winner)
+
+        graph("Final Earnings", cafe.money, rival_cafe.money)
+        graph("Final Reputation", cafe.reputation, rival_cafe.reputation)
+
+    
 
 
 
