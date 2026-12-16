@@ -147,6 +147,9 @@ def main():
         print("Final Reputation: ", rival_cafe.reputation)
         
         input("\n(*￣Ｏ￣)ノ🥁 To find out who wins, press Enter/Return (*￣Ｏ￣)ノ🥁 ! ")
+        winner = determine_winner(cafe, rival_cafe)
+        print("\n Final Result")
+        print(winner)
 
 
 
