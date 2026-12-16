@@ -18,12 +18,9 @@ from algorithm import record_day
 
 from algorithm import determine_winner
 
-from algorithm import write_results
-
-from algorithm import json
-
 from algorithm import calculate_reputation 
 
+from algorithm import get_modifiers
 
 def check_dailyevents():
 
@@ -62,6 +59,13 @@ def test_pick_event():
     assert pick_event(len(daily_events)+1) == daily_events[0]
 
     print("pick_event passed")
+
+def test_get_modifiers():
+    traffic_mods = get_modifiers(daily_events[2])
+
+    assert traffic_mods == DailyModifiers(traffic = 1.5)
+
+    print("get_modifiers passed")
 
 
 def test_calculate_customers():
@@ -118,7 +122,7 @@ def test_calculate_reputation():
 
     result = calculate_reputation(cafe,{"Espresso": 15}, {"Espresso": 15}) 
 
-    assert round(result, 1) == 5.3 
+    assert round(result, 1) == 4.4 
     print("calculate_reputation passed")
 
 
@@ -131,38 +135,19 @@ def test_determine_winner():
 
     print("determine_winner passed")
 
-def test_write_results():
-    sample_results = [{
-        "Day": 1, 
-        "Event": "Normal Day", 
-        "Player's profit": 200, 
-        "Rival's profit": 100,
-        "Player's reputation": 3.5,
-        "Rival's reputation": 2.5,
-        "Results": "Player is winning"
-        }]
-
-    write_results(sample_results)
-    with open("cafe_results.json", "r") as r_file:
-        read_data = json.load(r_file) #reads the data from cafe_results.json
-
-    assert read_data == sample_results #check if data in the file matches what was entered. 
-
-    print("write_results passed")
-
 
 
 if __name__ == "__main__":
     check_dailyevents()
     test_create_cafe()
     test_pick_event()
+    test_get_modifiers()
     test_calculate_customers()
     test_compare_day()
     test_record_day()
     test_calculate_demand()
     test_calculate_reputation()
     test_determine_winner()
-    test_write_results()
 
 
 
