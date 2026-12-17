@@ -7,7 +7,7 @@ Claimed Techniques: 3. f-strings containing expressions, 16. visualizing data wi
 """
 
 from algorithm import create_cafe, simulate_round, get_rival_results, determine_winner
-import json                 ### This is where the daily report is actually written out for the player to see. - Cristian
+import json                 
 import pandas as pd 
 from game_data import daily_events, DailyModifiers, TOTAL_DAYS
 import matplotlib.pyplot as plt
@@ -46,11 +46,10 @@ def main():
     
     while current_day <= TOTAL_DAYS:
 
-        if new_day: # shows current day and event one when the day starts
+        if new_day: 
             event = daily_events[(current_day - 1) % len(daily_events)]
             print(f"\nDay{current_day}")
             print(event)
-############################# edits done by savannah
             stock_orders = {}
             prices = {}
             
@@ -58,11 +57,9 @@ def main():
                 drink = cafe.inventory[name]
                 stock_orders[name] = 0
                 prices[name] = drink.price
-#############################
             new_day = False
-# after running the game in the terminal, the player is not actually allowed to buy any stock, and the algo does not calculate anything
 
-        #Player choices
+        
         print("1. Buy Products")
         print("2. Cafe Status")
         print("3. End Day")
@@ -116,20 +113,9 @@ def main():
 
 
         elif player_choice == "3":
-            # need to add employees            
-            mods = DailyModifiers() # this will apply the next days modifiers 
+            mods = DailyModifiers()  
             event.apply_modifiers(mods)
-################# This all needed to be in option 1
-            # sets all drinks to 0 new stock and keeps their existing prices
-            # stock_orders = {}
-            # prices = {}
-            #for name in cafe.inventory:
-               # drink = cafe.inventory[name]
-              #  stock_orders[name] = 0
-              #  prices[name] = drink.price
             try:
-            # this sould now run the day, hopefully :)
-            # overspending causes entire game to crash, need to raise error.
                 result = simulate_round(cafe, event, stock_orders, prices, cafe.employees, mods)
             except ValueError as err:
                 print(f"\n This round cannot be ended.")
@@ -142,7 +128,6 @@ def main():
             rival_result = simulate_round(rival_cafe, event, rival_stock, rival_prices, rival_employees, mods, is_player=False)
 
             print("\nDay ended\n")
-            ######### i want the player to see their stats
             print(f"\n Day {current_day} is over.")
             print("\n --- Daily Results ---")
             print("Customers:", result["Customers"])
@@ -162,7 +147,7 @@ def main():
             if current_day < TOTAL_DAYS:
                 input("\n(✿◠‿◠) Press Enter/Return to continue to the next day (✿◠‿◠)! ")
             current_day += 1
-            new_day = True # since day is ended 
+            new_day = True  
 
         elif player_choice == "4":
             print("ヾ(＾∇＾) Goodbye ヾ(＾∇＾) !")
