@@ -1,4 +1,4 @@
-# Purpose Of Each File: ###############################
+# Purpose Of Each File: ################################################################################################
 - `drinks_class.py` -- Stores the 'Drink' class and represents each menu item's name, selling price (with validation), purchase cost ('item_cost' / 'cost'), 'temperature', fair 'price_range', customer 'appeal', 'stock' count (with validation), and sales counter, along with 'restock()' and 'sell()' methods (with validation).
 - `cafe_status.py` -- Stores the 'CafeStatus' class and tracks the Cafe's 'money', 'employees', 'reputation', 'history' list, and 'inventory' dictionary of 'Drink' objects, along with 'load_inventory' to read menu data from a JSON fil and 'record_history()' to save daily results to a JSON file.
 - `algorithm.py` -- Serves as the simulation engine and contains the game's primary algorithm ('simulate_round()'), along with its supporting functions ('create_cafe()', 'pick_event()', 'get_modifiers()', 'calculate_customers()', 'calculate_demand()', 'calculate_reputation()', 'get_rival_results()', 'compare_day()', 'record_day()', and 'determine_winner()').
@@ -8,11 +8,11 @@
 - `test.py` -- Contains assert tests for the classes and methods in the 'algorithm.py', 'cafe_status.py', 'drinks_class.py', and 'game_data.py' files.
 - `test_w_cristian.py` -- Contains pytests and assert tests for the classes and methods in the 'drinks_class.py' and 'cafe_status.py' files.
 
-# Game Descripion: The Daily Grind ####################
+# Game Descripion: The Daily Grind #####################################################################################
 
 A text based tycoon/simulation game in python. You run a coffee shop for 5 days against a rival cafe. Each day you decide what to stock, what to charge and how many employees to hire, then a daily event (rain, a block party, supply shortage...) changes how customers behave. The simulation works out who shows up, how much you sell, what you earn and how your reputation changes. After 5 days the richer cafe wins.
 
-# Requirements and Setup
+# Requirements and Setup ###############################################################################################
 
 - Python 3.8 or newer
 - Pandas and Matplotlib may be needed
@@ -21,11 +21,9 @@ A text based tycoon/simulation game in python. You run a coffee shop for 5 days 
 main.py  algorithm.py  game_data.py  cafe_status.py  drinks_class.py  inventory.json  tests.py 
 
 # launch game
-
 python main.py
 
 # Game Walk Through
-
 - This is an example of a day while playing the game
 
 
@@ -138,3 +136,14 @@ Final Reputation:  4.7
  Final Result
 (ㆆ ᴗ ㆆ) Tie; neither cafe wins (ㆆ ᴗ ㆆ)
 
+# Testing #######################################################################################################
+1. To run the automated test suite from the repository root directory:
+    a. Ensure `pytest` is installed by running:
+        ```
+        python -m pip install -U pytest
+        ```
+    b. Keep `inventory.json` in the repository root (because it is used for the `load_inventory()` tests).
+    c. Run the tests in your terminal:
+        ```
+        python -m pytest
+        ```
