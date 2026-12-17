@@ -1,4 +1,10 @@
-"""The purpose of this file it to run the main game loop for the Daily Grind, handle player menu choices across each day, and display charts comparing the final results"""
+"""
+The purpose of this file is to run the main game loop for the Daily Grind, handle player menu choices across each day,
+and display charts comparing the final results
+
+Primary Author: Ranithma Jayamanne
+Claimed Techniques: 3. f-strings containing expressions, 16. visualizing data with pyplot or seaborn
+"""
 
 from algorithm import create_cafe, simulate_round, get_rival_results, determine_winner
 import json                 ### This is where the daily report is actually written out for the player to see. - Cristian
@@ -7,7 +13,12 @@ from game_data import daily_events, DailyModifiers, TOTAL_DAYS
 import matplotlib.pyplot as plt
 
 def graph(title, player_result, rival_result):
-    """Display a bar chart comparing the player's and rival's results"""
+    """
+    Display a bar chart comparing the player's and rival's results
+    
+    Primary Author: Ranithma Jayamanne
+    Claimed Technique: 16. visualizing data with pyplot or seaborn
+    """
     labels = ["You", "Rival"]
     values = [player_result, rival_result]
 
@@ -19,7 +30,11 @@ def graph(title, player_result, rival_result):
 
 
 def main():
-    """Run the multi-day cafe simulation loop, daily menus, and final comparison."""
+    """
+    Run the multi-day cafe simulation loop, daily menus, and final comparison.
+    Primary Author: Ranithma Jayamanne
+    Claimed Technique: 3. f-strings containing expressions
+    """
     print("~旦_ (^O^ ) Welcome to The Daily Grind ~旦_ (^O^ ) !")
 
     cafe = create_cafe()
