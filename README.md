@@ -207,6 +207,14 @@ Final Reputation:  4.7
        Final Earnings:  724.75
        Final Reputation:  4.7
 ```
+4. Known Test Failures or Limitations
+   - No known test failures or limitations (there are probably thousands of tests that we could've written but they were not obvious to us).
+
+
+
+
+
+
 # Core Capabilitites and how to observe them
 
 - Classes & encaptualation -> invalid prices
