@@ -1,3 +1,5 @@
+"""The purpose of this file it to run the main game loop for the Daily Grind, handle player menu choices across each day, and display charts comparing the final results"""
+
 from algorithm import create_cafe, simulate_round, get_rival_results, determine_winner
 import json                 ### This is where the daily report is actually written out for the player to see. - Cristian
 import pandas as pd 
@@ -5,6 +7,7 @@ from game_data import daily_events, DailyModifiers, TOTAL_DAYS
 import matplotlib.pyplot as plt
 
 def graph(title, player_result, rival_result):
+    """Display a bar chart comparing the player's and rival's results"""
     labels = ["You", "Rival"]
     values = [player_result, rival_result]
 
@@ -16,6 +19,7 @@ def graph(title, player_result, rival_result):
 
 
 def main():
+    """Run the multi-day cafe simulation loop, daily menus, and final comparison."""
     print("~旦_ (^O^ ) Welcome to The Daily Grind ~旦_ (^O^ ) !")
 
     cafe = create_cafe()
