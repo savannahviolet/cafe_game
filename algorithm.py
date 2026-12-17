@@ -200,7 +200,7 @@ def simulate_round(cafe, event, stock_orders, prices, employees, mods, is_player
     else:
         cafe.reputation -= mods.reputation 
     
-    daily_result = {"Customers": customers, # Fix formatting here to make it look cleaner - Cristian
+    daily_result = {"Customers": customers,             ### Fix formatting here to make it look cleaner - Cristian
                     "Demand": drink_demand, 
                     "Sales": sales,
                     "Revenue": earnings, 
@@ -209,7 +209,8 @@ def simulate_round(cafe, event, stock_orders, prices, employees, mods, is_player
                     "Money": cafe.money, 
                     "Reputation": cafe.reputation}
         
-    return daily_result ### This variable is important with relation to the 'cafe_status.py' file's 'record_history' method when we want to start to visualize the daily stats.
+    return daily_result                                 ### This variable is important with relation to the 'cafe_status.py' file's 
+                                                        ### 'record_history' method when we want to start to visualize the daily stats.
 
 def get_rival_results(rival_cafe, event, mods):
     """Generates the amount of items the rival purchases depending on the day."""
