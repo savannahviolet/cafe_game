@@ -139,12 +139,12 @@ Final Reputation:  4.7
 
 # Testing #######################################################################################################
 1. To run the automated test suite from the repository root directory:
-    a. Ensure `pytest` is installed by running:
+    - Ensure `pytest` is installed by running:
         ```
         python -m pip install -U pytest
         ```
-    b. Keep `inventory.json` in the repository root (because it is used for the `load_inventory()` tests).
-    c. Run the tests in your terminal:
+    - Keep `inventory.json` in the repository root (because it is used for the `load_inventory()` tests).
+    - Run the tests in your terminal:
         ```
         python -m pytest
         ```
