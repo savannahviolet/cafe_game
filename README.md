@@ -168,7 +168,7 @@ Final Reputation:  4.7
   - test_compare_day & test_record_day: Verifies daily winner comparison and the structure of recorded daily result dictionaries.
   - test_determine_winner: Verifies the final winner message when one cafe leads in both money and reputation.
 3. Manuel Interaction Test Cases
-  3.1: Invalid input and recovery
+  - 3.1: Invalid input and recovery
     - Starting conditions -- Start a new game through python main.py using default inventory.json. Day 1 begins with $300.0, 1 employee, and 2.5 reputation. Main menu shows options 1–4.
     - Inputs / Actions -- At the main menu, enter hello, then 9, then 2. Next, enter 1, enter abc for employees (to trigger ValueError), then enter 2 again.
     - Expected Results -- Both hello and 9 are rejected with an invalid choice message and the menu redisplays without advancing the day. Entering abc inside option 1 prints "Invalid input. Please enter valid numbers." and returns to the menu. Entering 2 shows unchanged starting stats (300.0 money, 1 employee, 2.5 reputation, 0 stock).
@@ -191,7 +191,7 @@ Final Reputation:  4.7
        4. Quit Game
        Choose an option:
 ```
-  3.2: Complete gamneplay cycle and ending
+  - 3.2: Complete gamneplay cycle and ending
      - Starting conditions -- Start a new game through python main.py on Day 1 ($300.0, 1 employee, 2.5 reputation, 0 stock for all drinks).
      - Inputs / Actions -- On each of Days 1–5: choose 1, hire 1 employee, buy 10 of each drink at the default recommended midpoint price (Latte: 4.25, Espresso: 2.75, Ice Coffee: 3.75, Smoothie: 5.50), then choose 3 to end the day and press Enter to advance.
      - Expected Results -- Each day simulates customer sales, displays daily revenue/expenses/profit/reputation/stock, and advances from Day 1 through Day 5. After Day 5 completes, the game prints final earnings and reputation for both cafes, prompts to press Enter, displays the winner message from determine_winner(), and opens two matplotlib bar charts (Final Earnings and Final Reputation) before exiting without starting Day 6.
