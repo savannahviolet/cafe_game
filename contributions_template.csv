@@ -6,3 +6,5 @@ C02-2,Daniel Fitzgerald,game_data.py,DailyModifiers.__eq__,true,14,"Compares two
 student_key,student_name,file,function,individual_claim,techniques,algorithm,commits,contribution_mode,notes
 C02-1,Cristian Enarson,cafe_status.py,CafeStatus.load_inventory,1,4;11;12,no,"Modified CafeStatus initialization and added inventory loading with a JSON file.",individual,Uses composition (CafeStatus holds Drink instances in 'self.inventory') and reads 'inventory.json' using a 'with' statement and 'json.load()'.
 C02-1,Cristian Enarson,cafe_status.py,CafeStatus.record_history,2,2,no,"Implement history recording in CafeStatus class for data visualization using pandas.",individual,Uses optional parameter filepath defaulting to 'game_history.json' and appends daily results before writing to a JSON file.
+C02-3, Ranithma Jayamanne, main.py, main, 3, yes, 2e6cbf7527530c8ae89062078ae0dd15277d07a0, individual, Built loop and menu branches
+C02-3, Ranithma Jayamanne, main.py, graph, 16, no, 92dd3d954dc42e8957fc8c563f456f0e78b1b9e5, individual, Created a bar chart
