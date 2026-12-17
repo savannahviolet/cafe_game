@@ -1,2 +1,130 @@
-# cafe_game
-game for INST326
+# The Daily Grind
+
+A text based tycoon/simulation game in python. You run a coffee shop for 5 days against a rival cafe. Each day you decide what to stock, what to charge and how many employees to hire, then a daily event (rain, a block party, supply shortage...) changes how customers behave. The simulation works out who shows up, how much you sell, what you earn and how your reputation changes. After 5 days the richer cafe wins.
+
+# Requirements and Setup
+
+- Python 3.8 or newer
+- Pandas and Matplotlib may be needed
+
+- To set up the game these files must be in one folder and open the terminal in that folder
+main.py  algorithm.py  game_data.py  cafe_status.py  drinks_class.py  inventory.json  tests.py 
+
+# launch game
+
+python main.py
+
+# Game Walk Through
+
+- This is an example of a day while playing the game
+
+
+Day2
+---- Daily Event : Supply Shortage ----
+Oh no!! Your suppliers latest shipment got robbed, only a part of your stock arrived
+1. Buy Products
+2. Cafe Status
+3. End Day
+4. Quit Game
+Choose an option: 1
+Buy products selected
+How many employees would you like to hire? (Min 1)
+1
+
+ Latte
+Current price: $3.5 (Recommended: $3.50 - $5.00)
+Cost per drink: $1.2
+How many would you like to buy?
+15
+How much would you like to sell the drink for? 
+3.50
+
+ Espresso
+Current price: $2.0 (Recommended: $2.00 - $3.50)
+Cost per drink: $0.8
+How many would you like to buy?
+10
+How much would you like to sell the drink for? 
+2.0
+
+ Ice Coffee
+Current price: $3.0 (Recommended: $3.00 - $4.50)
+Cost per drink: $1.0
+How many would you like to buy?
+10
+How much would you like to sell the drink for? 
+3.50
+
+ Smoothie
+Current price: $4.5 (Recommended: $4.50 - $6.50)
+Cost per drink: $1.8
+How many would you like to buy?
+2 
+How much would you like to sell the drink for? 
+4.5
+Purchases and prices recorded!
+1. Buy Products
+2. Cafe Status
+3. End Day
+4. Quit Game
+Choose an option: 2
+
+ Your cafe's current stats: 
+
+Money: 311.1
+Employees: 1
+Reputation: 3.8
+Latte - Stock: 0
+Price: $3.5
+Espresso - Stock: 0
+Price: $2.0
+Ice Coffee - Stock: 0
+Price: $3.0
+Smoothie - Stock: 0
+Price: $4.5
+1. Buy Products
+2. Cafe Status
+3. End Day
+4. Quit Game
+Choose an option: 3
+
+Day ended
+
+
+ Day 2 is over.
+
+ --- Daily Results ---
+Customers: 60
+Revenue: $ 78.0
+Expenses: $ 99.6
+Profit: $ -21.6
+Remaining Funds: $ 289.5
+Reputation:  5.0
+Employees:  1
+
+--- Updated Cafe Stats ---
+
+Latte - Stock: 0
+Espresso - Stock: 0
+Ice Coffee - Stock: 0
+Smoothie - Stock: 0
+
+(✿◠‿◠) Press Enter/Return to continue to the next day (✿◠‿◠)! 
+
+- this is what is shown after the end of 5 days
+
+You have completed all five days!
+
+ Your Cafe:
+Final Earnings:  103.29999999999998
+Final Reputation:  5.0
+
+ Rival Cafe
+Final Earnings:  724.75
+Final Reputation:  4.7
+
+(*￣Ｏ￣)ノ🥁 To find out who wins, press Enter/Return (*￣Ｏ￣)ノ🥁 ! 
+
+ Final Result
+(ㆆ ᴗ ㆆ) Tie; neither cafe wins (ㆆ ᴗ ㆆ)
+
