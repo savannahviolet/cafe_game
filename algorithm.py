@@ -244,7 +244,7 @@ def get_rival_results(rival_cafe, event, mods):
     if stock_cost + (rival_employees * EMPLOYEE_COST) > rival_cafe.money:
         rival_employees = 1
         # also need to make sure to limit drinks / stock purchases
-    while stock_cost + (rival_employees * EMPLOYEE_COST) > rival_cafe.money:
+    while stock_cost + (rival_employees * EMPLOYEE_COST) > rival_cafe.money and stock_cost > 0:
         for item in rival_stock:
             if rival_stock[item] > 0:
                 rival_stock[item] -= 1
