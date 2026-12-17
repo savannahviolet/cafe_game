@@ -169,7 +169,22 @@ Final Reputation:  4.7
 
   - check_dailyevents / test_pick_event / test_get_modifiers: Verifies that DailyModifiers equality/formatting, event cycling by day, and modifier updates from 'DailyEvent' subclasses.
 
- - test_create_cafe -- Verifies that create_cafe() initializes starting money (300.0), employees (1), reputation (2.5), and loads all 4 drinks from 'inventory.json'.
+  - test_create_cafe: Verifies that 'create_cafe()' initializes starting money (300.0), employees (1), reputation (2.5), and loads all 4 drinks from 'inventory.json'.
+  
+  - test_calculate_customers: Verifies customer estimates across reputation range and traffic modifiers.
+
+  - test_calculate_demand: Verifies drink demand on a normal day, during a hot-drink modifier, above fair price range (reduced demand), and below fair price range (increased demand).
+
+  - test_calculate_reputation: Verifies 'reputation' updates based on item pricing and whether total demand is met.
+
+  - test_simulate_round (Primary Algorithm): Verifies a full simulated round (Block Party!) produces exact expected 'Customers', 'Revenue', 'Expenses', 'Profit', 'Money', and 'Reputation'.
+
+  - test_get_rival_results: Verifies the rival cafe's stock orders, midpoint prices, and employee count during a 'Block Party!' event.
+
+  - test_compare_day & test_record_day: Verifies daily winner comparison and the structure of recorded daily result dictionaries.
+
+  - test_determine_winner: Verifies the final winner message when one cafe leads in both money and reputation.
+
 3. 
 
 
