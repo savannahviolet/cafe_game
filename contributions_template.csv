@@ -1,5 +1,5 @@
 ﻿student_key,student_name,file,function,individual_claim,techniques,algorithm,commits,contribution_mode,notes
 C02-4, Savannah Miller, algorithm.py, calculate_demand, 1, 6, yes, xxx, individual, xxx
 C02-4, Savannah Miller, algorithm.py, create_cafe, 2, 2, no, xxx, individual, xxx
-C02-2, Daniel Fitzgerald, game_data.py, apply_modifiers, true, 10, uses super()__init__, "creating the distinct daily event classes", individual, these classes create the modifier system that the daily events run on, individual, none
-CO2-2, Daniel Fitzgerald, game_data.py, DailyModifiers.__eq__, true, 14, compares two DailyModifiers instances across traffic, hot, cold, stock, and reputation attributes, __repr__ and __str__ are used for readable output, "added DailyModifiers class with modifiers such as traffic, hot, cold, etc...", individual, none
+C02-2, Daniel Fitzgerald, game_data.py, apply_modifiers, true, 10, uses super()__init__, "creating the distinct daily event classes", individual, these classes create the modifier system that the daily events run on
+CO2-2, Daniel Fitzgerald, game_data.py, DailyModifiers.__eq__, true, 14, compares two DailyModifiers instances across traffic, hot, cold, stock, and reputation attributes __repr__ and __str__ are used for readable output, "added DailyModifiers class with modifiers such as traffic hot cold etc...", individual, none
