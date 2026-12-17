@@ -22,6 +22,7 @@ A text based tycoon/simulation game in python. You run a coffee shop for 5 days 
 - Pandas and Matplotlib may be needed
 
 - To set up the game these files must be in one folder and open the terminal in that folder
+
 main.py  algorithm.py  game_data.py  cafe_status.py  drinks_class.py  inventory.json  tests.py 
 
 # launch game
@@ -142,3 +143,9 @@ Final Reputation:  4.7
  Final Result
 (ㆆ ᴗ ㆆ) Tie; neither cafe wins (ㆆ ᴗ ㆆ)
 
+# Core Capabilitites and how to observe them
+
+- Classes & encaptualation -> invalid prices
+- Abstract methods -> Daily event can be seen in tests.py 
+- Dunder methods -> '__str__' and '__eq__' used in game_data.py can be observed in test.py
+- Rival Cafe -> rival section in daily reports
