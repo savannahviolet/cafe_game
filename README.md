@@ -150,44 +150,63 @@ Final Reputation:  4.7
         ```
 2. Inventory list of tests:
   - test_drink_init: Verifies that Drink attributes initialize properly (name, price, temperature, item_cost, price_range, appeal, stock=0, times_sold=0).
-
   - test_drink_price_rounding: Verifies that 'Drink.price' rounds to 2 decimal places and raises ValueError/TypeError for zero, negative numbers, booleans, or strings.
-
   - test_drink_stock_setter: Verifies that 'Drink.restock()' adds to existing stock and rejects negative numbers, floats, booleans, and strings.
-
   - test_drink_sell_relation_to_stock_and_times_sold: Verifies that 'Drink.sell()' reduces stock, caps sales at available stock when demand exceeds supply, returns 0 when out of stock, and accurately tracks times_sold.
-
   - test_drink_selling_mechanism: Verifies that 'Drink.sell()' raises ValueError/TypeError for negative numbers, floats, and booleans.
-
   - test_cafe_status_init_with_inventory_loading: Verifies that 'CafeStatus' converts a list of Drink objects into an inventory dictionary keyed with drink name and initializes 'money', 'employees', 'reputation', and 'history'.
-
   - test_cafe_status_reputation_setter: Verifies that 'CafeStatus.reputation' rounds to 1 decimal place, stays between 0.0 and 5.0, and raises TypeError for booleans or strings.
-
   - test_cafe_status_load_inventory: Verifies that load_inventory("inventory.json") populates 'self.inventory' with all 4 expected Drink instances and attributes.
-
   - test_cafe_status_record_history: Verifies that 'record_history()' appends daily dictionaries to 'self.history' and writes them to a temporary JSON file.
-
   - check_dailyevents / test_pick_event / test_get_modifiers: Verifies that DailyModifiers equality/formatting, event cycling by day, and modifier updates from 'DailyEvent' subclasses.
-
   - test_create_cafe: Verifies that 'create_cafe()' initializes starting money (300.0), employees (1), reputation (2.5), and loads all 4 drinks from 'inventory.json'.
-  
   - test_calculate_customers: Verifies customer estimates across reputation range and traffic modifiers.
-
   - test_calculate_demand: Verifies drink demand on a normal day, during a hot-drink modifier, above fair price range (reduced demand), and below fair price range (increased demand).
-
   - test_calculate_reputation: Verifies 'reputation' updates based on item pricing and whether total demand is met.
-
   - test_simulate_round (Primary Algorithm): Verifies a full simulated round (Block Party!) produces exact expected 'Customers', 'Revenue', 'Expenses', 'Profit', 'Money', and 'Reputation'.
-
   - test_get_rival_results: Verifies the rival cafe's stock orders, midpoint prices, and employee count during a 'Block Party!' event.
-
   - test_compare_day & test_record_day: Verifies daily winner comparison and the structure of recorded daily result dictionaries.
-
   - test_determine_winner: Verifies the final winner message when one cafe leads in both money and reputation.
-
-3. 
-
-
+3. Manuel Interaction Test Cases
+  3.1: Invalid input and recovery
+      Starting conditions -- Start a new game through python main.py using default inventory.json. Day 1 begins with $300.0, 1 employee, and 2.5 reputation. Main menu shows options 1–4.
+      Inputs / Actions -- At the main menu, enter hello, then 9, then 2. Next, enter 1, enter abc for employees (to trigger ValueError), then enter 2 again.
+      Expected Results -- Both hello and 9 are rejected with an invalid choice message and the menu redisplays without advancing the day. Entering abc inside option 1 prints "Invalid input. Please enter valid numbers." and returns to the menu. Entering 2 shows unchanged starting stats (300.0 money, 1 employee, 2.5 reputation, 0 stock).
+      Observed Results --
+```
+             ~旦_ (^O^ ) Welcome to The Daily Grind ~旦_ (^O^ ) !
+       
+       Day1
+       ---- Daily Event : Normal Day ----
+       wow today is so normal isn't it?
+       1. Buy Products
+       2. Cafe Status
+       3. End Day
+       4. Quit Game
+       Choose an option: abc
+       Invalid choice. Please chose a number from 1-4
+       1. Buy Products
+       2. Cafe Status
+       3. End Day
+       4. Quit Game
+       Choose an option:
+```
+  3.2: Complete gamneplay cycle and ending
+      Starting conditions -- Start a new game through python main.py on Day 1 ($300.0, 1 employee, 2.5 reputation, 0 stock for all drinks).
+      Inputs / Actions -- On each of Days 1–5: choose 1, hire 1 employee, buy 10 of each drink at the default recommended midpoint price (Latte: 4.25, Espresso: 2.75, Ice Coffee: 3.75, Smoothie: 5.50), then choose 3 to end the day and press Enter to advance.
+      Expected Results -- Each day simulates customer sales, displays daily revenue/expenses/profit/reputation/stock, and advances from Day 1 through Day 5. After Day 5 completes, the game prints final earnings and reputation for both cafes, prompts to press Enter, displays the winner message from determine_winner(), and opens two matplotlib bar charts (Final Earnings and Final Reputation) before exiting without starting Day 6.
+      Observed Results --
+```
+       You have completed all five days!
+                    
+        Your Cafe:
+       Final Earnings:  103.29999999999998
+       Final Reputation:  5.0
+       
+        Rival Cafe
+       Final Earnings:  724.75
+       Final Reputation:  4.7
+```
 # Core Capabilitites and how to observe them
 
 - Classes & encaptualation -> invalid prices
