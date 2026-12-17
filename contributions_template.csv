@@ -1,2 +1,3 @@
 ﻿student_key,student_name,file,function,individual_claim,techniques,algorithm,commits,contribution_mode,notes
-C02-4, Savannah Miller, algorithm.py
+C02-4, Savannah Miller, algorithm.py, calculate_demand, 1, 6, yes, xxx, individual, xxx
+C02-4, Savannah Miller, algorithm.py, create_cafe, 2, 2, no, xxx, individual, xxx
