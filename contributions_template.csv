@@ -3,3 +3,5 @@ C02-4, Savannah Miller, algorithm.py, calculate_demand, 1, 6, yes, xxx, individu
 C02-4, Savannah Miller, algorithm.py, create_cafe, 2, 2, no, xxx, individual, xxx
 02-2,Daniel Fitzgerald,game_data.py,DailyEvent.apply_modifiers,true,10,"Uses super().__init__ in DailyEvent subclasses to set up shared event fields and update modifiers on DailyModifiers.",ca684130c6dc5d0f18d6af8ab73e4ce85d868348,individual,"Creating the distinct daily event classes; these classes create the modifier system that the daily events run on."
 C02-2,Daniel Fitzgerald,game_data.py,DailyModifiers.__eq__,true,14,"Compares two DailyModifiers instances across traffic hot cold stock and reputation attributes; __repr__ and __str__ provide readable output.",73cd84d459deff205fd2a7d28ceaac9e7437754a,individual,"Added DailyModifiers class with modifiers such as traffic hot cold etc."
+C02-1, Cristian Enarson, drinks_class.py, 
+C02-1, Cristian Enarson, drinks_class.py, 
