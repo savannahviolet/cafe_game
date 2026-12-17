@@ -1,16 +1,12 @@
 # Purpose Of Each File: ###############################
-* `drinks_class.py` -- Stores the 'Drink' class and represents each menu item's name, selling price (with validation), purchase cost ('item_cost' / 'cost'), 'temperature', fair 'price_range', customer 'appeal', 'stock' count (with validation), and sales counter, along with 'restock()' and 'sell()' methods (with validation).
-* `cafe_status.py` -- Stores the 'CafeStatus' class and tracks the Cafe's 'money', 'employees', 'reputation', 'history' list, and 'inventory' dictionary of 'Drink' objects, along with 'load_inventory' to read menu data from a JSON fil and 'record_history()' to save daily results to a JSON file.
-* `algorithm.py` -- Serves as the simulation engine and contains the game's primary algorithm ('simulate_round()'), along with its supporting functions ('create_cafe()', 'pick_event()', 'get_modifiers()', 'calculate_customers()', 'calculate_demand()', 'calculate_reputation()', 'get_rival_results()', 'compare_day()', 'record_day()', and 'determine_winner()').
-* `game_data.py` -- Stores the game constants ('STARTING_MONEY', 'TOTAL_DAYS', 'STARTING_REPUTATION', 'BASE_PASSERBY', 'BUY_RATE', 'CUSTOMERS_PER_EMPLOYEE', and 'EMPLOYEE_COST') and stores the daily event system, including 'DailyModifiers', the abstract 'DailyEvent' base class, and its subclasses ('InventoryEvent', 'TrafficEvent', 'WeatherEvent', 'ReputationEvent', and 'NormaldayEvent').
-* `main.py` -- Starts and runs the game and runs the command-line menu loop. Handles user input for hiring staff, buying stock, setting drink prices, viewing cafe status, and ending the day (with validation and recovery for invalid inputs or overspending), displays end-of-day summaries, announces the winner after all 5 days, and displays 'matplotlib' bar charts comparing the final earnings and final reputation.
-* `inventory.json` -- Stores the menu data for the cafe ('Latte', 'Espresso', 'Ice Coffee', and 'Smoothie'), including each Drink's wholesale cost ('item_cost'), fair 'price_range', 'temperature' category, and base customer 'appeal'.
-* `test.py` -- Contains assert tests for the classes and methods in the 'algorithm.py', 'cafe_status.py', 'drinks_class.py', and 'game_data.py' files.
-* `test_w_cristian.py` -- Contains pytests and assert tests for the classes and methods in the 'drinks_class.py' and 'cafe_status.py' files.
-
-
-
-
+- `drinks_class.py` -- Stores the 'Drink' class and represents each menu item's name, selling price (with validation), purchase cost ('item_cost' / 'cost'), 'temperature', fair 'price_range', customer 'appeal', 'stock' count (with validation), and sales counter, along with 'restock()' and 'sell()' methods (with validation).
+- `cafe_status.py` -- Stores the 'CafeStatus' class and tracks the Cafe's 'money', 'employees', 'reputation', 'history' list, and 'inventory' dictionary of 'Drink' objects, along with 'load_inventory' to read menu data from a JSON fil and 'record_history()' to save daily results to a JSON file.
+- `algorithm.py` -- Serves as the simulation engine and contains the game's primary algorithm ('simulate_round()'), along with its supporting functions ('create_cafe()', 'pick_event()', 'get_modifiers()', 'calculate_customers()', 'calculate_demand()', 'calculate_reputation()', 'get_rival_results()', 'compare_day()', 'record_day()', and 'determine_winner()').
+- `game_data.py` -- Stores the game constants ('STARTING_MONEY', 'TOTAL_DAYS', 'STARTING_REPUTATION', 'BASE_PASSERBY', 'BUY_RATE', 'CUSTOMERS_PER_EMPLOYEE', and 'EMPLOYEE_COST') and stores the daily event system, including 'DailyModifiers', the abstract 'DailyEvent' base class, and its subclasses ('InventoryEvent', 'TrafficEvent', 'WeatherEvent', 'ReputationEvent', and 'NormaldayEvent').
+- `main.py` -- Starts and runs the game and runs the command-line menu loop. Handles user input for hiring staff, buying stock, setting drink prices, viewing cafe status, and ending the day (with validation and recovery for invalid inputs or overspending), displays end-of-day summaries, announces the winner after all 5 days, and displays 'matplotlib' bar charts comparing the final earnings and final reputation.
+- `inventory.json` -- Stores the menu data for the cafe ('Latte', 'Espresso', 'Ice Coffee', and 'Smoothie'), including each Drink's wholesale cost ('item_cost'), fair 'price_range', 'temperature' category, and base customer 'appeal'.
+- `test.py` -- Contains assert tests for the classes and methods in the 'algorithm.py', 'cafe_status.py', 'drinks_class.py', and 'game_data.py' files.
+- `test_w_cristian.py` -- Contains pytests and assert tests for the classes and methods in the 'drinks_class.py' and 'cafe_status.py' files.
 
 # Game Descripion: The Daily Grind ####################
 
