@@ -1,12 +1,12 @@
 # Purpose Of Each File: ##########
-* `drinks_class.py` -- Stores the 'Drink' class and represents each menu item's name, selling price (with validation), purchase cost ('item_cost' / 'cost'), 'temperature', fair 'price range', customer 'appeal', 'stock' count (with validation), and sales counter, along with 'restock()' and 'sell()' methods (with validation).
+* `drinks_class.py` -- Stores the 'Drink' class and represents each menu item's name, selling price (with validation), purchase cost ('item_cost' / 'cost'), 'temperature', fair 'price_range', customer 'appeal', 'stock' count (with validation), and sales counter, along with 'restock()' and 'sell()' methods (with validation).
 * `cafe_status.py` -- Stores the 'CafeStatus' class and tracks the Cafe's 'money', 'employees', 'reputation', 'history' list, and 'inventory' dictionary of 'Drink' objects, along with 'load_inventory' to read menu data from a JSON fil and 'record_history()' to save daily results to a JSON file.
 * `algorithm.py` -- 
 * `game_data.py` -- Stores the 'DailyModifiers' class and 'DailyEvent' class, as well as the individual event classes. the file also contains the starting player data and values used in algorithm.py
 * `main.py` -- 
-* `inventory.json` -- 
-* `test.py` -- 
-* `test_w_cristian.py` -- 
+* `inventory.json` -- Stores the menu data for the cafe ('Latte', 'Espresso', 'Ice Coffee', and 'Smoothie'), including each drink's wholesale cost ('item_cost'), fair 'price_range', 'temperature' category, and base customer 'appeal'.
+* `test.py` -- Contains assert tests for the classes and methods in the 'algorithm.py', 'cafe_status.py', 'drinks_class.py', and 'game_data.py' files.
+* `test_w_cristian.py` -- Contains pytests and assert tests for the classes and methods in the drinks_class.py and cafe_status.py files.
 
 
 
