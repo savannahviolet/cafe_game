@@ -145,3 +145,18 @@ Final Reputation:  4.7
 - Abstract methods -> Daily event can be seen in tests.py 
 - Dunder methods -> '__str__' and '__eq__' used in game_data.py can be observed in test.py
 - Rival Cafe -> rival section in daily reports
+
+# Original Algorithm
+
+- **Customer Demand**
+    - Calculates how many customers will be on a particular day with reputation adjusting the base rate
+    - base_rate = BASE_PASSERBY * BUY_RATE * mods.traffic
+    
+- **Item Demand**
+    - Calculates how many customers will purchase items
+    - demand = estimated_customers * drink.appeal
+    - Drink demand a percentage of the toltal demand of all drinks ex. latte has .35
+    - item demand is adjusted based off of daily event modifiers (hot, cold) as well as if the player sets the price within the price range
+
+- **Employee bottleneck**
+    - Up to 60 drinks can be sold per employee
