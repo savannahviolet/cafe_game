@@ -148,6 +148,30 @@ Final Reputation:  4.7
         ```
         python -m pytest
         ```
+2. Inventory list of tests:
+  - test_drink_init: Verifies that Drink attributes initialize properly (name, price, temperature, item_cost, price_range, appeal, stock=0, times_sold=0).
+
+  - test_drink_price_rounding: Verifies that 'Drink.price' rounds to 2 decimal places and raises ValueError/TypeError for zero, negative numbers, booleans, or strings.
+
+  - test_drink_stock_setter: Verifies that 'Drink.restock()' adds to existing stock and rejects negative numbers, floats, booleans, and strings.
+
+  - test_drink_sell_relation_to_stock_and_times_sold: Verifies that 'Drink.sell()' reduces stock, caps sales at available stock when demand exceeds supply, returns 0 when out of stock, and accurately tracks times_sold.
+
+  - test_drink_selling_mechanism: Verifies that 'Drink.sell()' raises ValueError/TypeError for negative numbers, floats, and booleans.
+
+  - test_cafe_status_init_with_inventory_loading: Verifies that 'CafeStatus' converts a list of Drink objects into an inventory dictionary keyed with drink name and initializes 'money', 'employees', 'reputation', and 'history'.
+
+  - test_cafe_status_reputation_setter: Verifies that 'CafeStatus.reputation' rounds to 1 decimal place, stays between 0.0 and 5.0, and raises TypeError for booleans or strings.
+
+  - test_cafe_status_load_inventory: Verifies that load_inventory("inventory.json") populates 'self.inventory' with all 4 expected Drink instances and attributes.
+
+  - test_cafe_status_record_history: Verifies that 'record_history()' appends daily dictionaries to 'self.history' and writes them to a temporary JSON file.
+
+  - check_dailyevents / test_pick_event / test_get_modifiers: Verifies that DailyModifiers equality/formatting, event cycling by day, and modifier updates from 'DailyEvent' subclasses.
+
+ - test_create_cafe -- Verifies that create_cafe() initializes starting money (300.0), employees (1), reputation (2.5), and loads all 4 drinks from 'inventory.json'.
+3. 
+
 
 # Core Capabilitites and how to observe them
 
