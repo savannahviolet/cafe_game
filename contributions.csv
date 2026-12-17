@@ -1,0 +1,9 @@
+﻿student_key,student_name,file,function,individual_claim,techniques,algorithm,commits,contribution_mode,notes
+C02-4, Savannah Miller, algorithm.py, calculate_demand, 1, 6, yes, 50956af3afa55cc533302465103de804f77acb62, individual, Calculates drink demand based on player input and daily modifications.
+C02-4, Savannah Miller, algorithm.py, create_cafe, 2, 2, no, d1bb06432ee8103082a5cb9de5eed43c6d2efe41, individual, Initializes a cafe and loads the cafe's inventory to be run on main.
+C02-2,Daniel Fitzgerald,game_data.py,DailyEvent.apply_modifiers,1,10, no, "Uses super().__init__ in DailyEvent subclasses to set up shared event fields and update modifiers on DailyModifiers.",ca684130c6dc5d0f18d6af8ab73e4ce85d868348,individual,"Creating the distinct daily event classes; these classes create the modifier system that the daily events run on."
+C02-2,Daniel Fitzgerald,game_data.py,DailyModifiers.__eq__,2,14, no, "Compares two DailyModifiers instances across traffic hot cold stock and reputation attributes; __repr__ and __str__ provide readable output.",73cd84d459deff205fd2a7d28ceaac9e7437754a,individual,"Added DailyModifiers class with modifiers such as traffic hot cold etc."
+C02-1,Cristian Enarson,cafe_status.py,CafeStatus.load_inventory,1,4;11,no,6e17d61130ea22580a4ee62297f0a52fd25d6bd1,individual,Uses composition (CafeStatus holds Drink instances in 'self.inventory') and reads 'inventory.json' using a 'with' statement.
+C02-1,Cristian Enarson,cafe_status.py,CafeStatus.record_history,2,12,no,81a98a438e94509e55e3ce988b250260059d4672,individual,Adds daily_results dictionary to 'self.history' and writes updated history to a JSON file using 'json.dump()'.
+C02-3, Ranithma Jayamanne, main.py, main, 1, 3, yes, 2e6cbf7527530c8ae89062078ae0dd15277d07a0, individual, Built loop and menu branches
+C02-3, Ranithma Jayamanne, main.py, graph, 2, 16, no, 92dd3d954dc42e8957fc8c563f456f0e78b1b9e5, individual, Created a bar chart
