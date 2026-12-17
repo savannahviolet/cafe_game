@@ -1,3 +1,17 @@
+# Purpose Of Each File: ##########
+* `drinks_class.py` -- Stores the 'Drink' class and represents each menu item's name, selling price (with validation), purchase cost ('item_cost' / 'cost'), 'temperature', fair 'price range', customer 'appeal', 'stock' count (with validation), and sales counter, along with 'restock()' and 'sell()' methods (with validation).
+* `cafe_status.py` -- Stores the 'CafeStatus' class and tracks the Cafe's 'money', 'employees', 'reputation', 'history' list, and 'inventory' dictionary of 'Drink' objects, along with 'load_inventory' to read menu data from a JSON fil and 'record_history()' to save daily results to a JSON file.
+* `algorithm.py` -- 
+* `game_data.py` -- 
+* `main.py` -- 
+* `inventory.json` -- 
+* `test.py` -- 
+* `test_w_cristian.py` -- 
+
+
+
+
+
 # The Daily Grind
 
 A text based tycoon/simulation game in python. You run a coffee shop for 5 days against a rival cafe. Each day you decide what to stock, what to charge and how many employees to hire, then a daily event (rain, a block party, supply shortage...) changes how customers behave. The simulation works out who shows up, how much you sell, what you earn and how your reputation changes. After 5 days the richer cafe wins.
