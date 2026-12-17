@@ -148,6 +148,7 @@ Final Reputation:  4.7
         ```
         python -m pytest
         ```
+        
 # Core Capabilitites and how to observe them
 
 - Classes & encaptualation -> invalid prices
