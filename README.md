@@ -148,7 +148,7 @@ Final Reputation:  4.7
         ```
         python -m pytest
         ```
-        
+
 # Core Capabilitites and how to observe them
 
 - Classes & encaptualation -> invalid prices
@@ -171,3 +171,9 @@ Final Reputation:  4.7
 
 - **Employee bottleneck**
     - Up to 60 drinks can be sold per employee
+
+
+# Known Limitations and Incompleate Work
+
+- **Fixed Event Order.** Events follow the same order evey time which can make replayability hard
+- **Simple Rival.** The rival uses a fixed strategy and does not react to the player
