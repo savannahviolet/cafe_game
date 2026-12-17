@@ -4,8 +4,18 @@ import json
 from drinks_class import Drink
 
 class CafeStatus:
-    """Instantiates a Cafe object and houses all the Cafe's stats inside the CafeStatus object's attributes."""
+    """Instantiates a Cafe object and houses all the Cafe's stats inside the CafeStatus object's attributes.
+    
+    Primary Author: Cristian Enarson
+    Claimed Technique: None (class); composition technique 11 claimed in load-inventory method.
+    
+    """
     def __init__(self, money:float, inventory:list = None, employees:int = 0, reputation:float = 2.5): # Changes baseline default reputation from 0.1 to 2.5 to match STARTING REPUTATION variables.
+        """
+        Primary Author: Cristian Enarson
+        Claimed Technique: None
+        """
+        
         self.money = money
         self._reputation = reputation
         self.employees = employees
@@ -18,10 +28,18 @@ class CafeStatus:
     
     @property
     def reputation(self):
+        """
+        Primary Author: Cristian Enarson
+        Claimed Technique: None
+        """
         return self._reputation
     
     @reputation.setter
     def reputation(self, value):
+        """
+        Primary Author: Cristian Enarson
+        Claimed Technique: None
+        """
         if isinstance(value, bool) or not isinstance(value, (int, float)):
             raise TypeError("Value must be either an integer or a float.")
         elif 5.0 >= value >= 0.0: # changed this to 0.0 instead of 0.1 as a floor so Savannah's code works
@@ -33,6 +51,9 @@ class CafeStatus:
 
     def load_inventory(self, filepath: str):
         """Loads drinks from a JSON file and populates the Cafe's inventory (self.inventory)
+        
+        Primary Author: Cristian Enarson
+        Claimed Technique: 4 ('with' statement); 11 (composition of CafeStatus and Drink)
         
         Args:
             filepath (str): Path to the JSON file containing drink data (inventory.json).
@@ -63,11 +84,13 @@ class CafeStatus:
             self.inventory[name] = drink 
 
 
-    # histogram goes here?
 # import pandas, will save cafe updates to a file, read file, .hist() results
 
     def record_history(self, daily_result: dict, filepath: str = "game_history.json"): ### Savannah's code will use this method when the Cafe's daily stats is stored inside 'daily_results'. 
         """Appends a day's results dictionary and saves the history to JSON.
+        
+        Primary Author: Cristian Enarson
+        Claimed Technique: 12 (use of json.dump() and json.load())
         
         Args: 
             daily_result (dict): A dictionary containing the day's results from algorithm.py.
